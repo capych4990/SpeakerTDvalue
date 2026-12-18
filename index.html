@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"><meta name="darkreader-lock">
+<title>Camera Tower Defense — unit and item values</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050912;--card:rgba(18,30,58,.55);--line:rgba(132,166,243,.2);--fg:#ecf1fd;--muted:#95a6ce;--acc:#6a94f1;--acc-fg:#050e23;--img:#000;--dlg:#0b1428;--grad:linear-gradient(165deg,#000 0%,#050d1f 38%,#0d1e46 72%,#173c8d 100%);--fh:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 14px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px}
+#q{width:100%;padding:14px 16px;font-size:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:12px}
+.note{font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.card h2{font-size:17px;text-align:center;margin:0 0 10px}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#000}
+.sec{grid-column:1/-1;margin:10px 0 0;font-size:16px;color:var(--muted);font-weight:600}
+#bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.who{font-weight:600;padding:0 6px}
+.sm{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:14px;cursor:pointer}
+.sm.on{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:0;max-width:92vw;width:380px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dc{display:flex;flex-direction:column;gap:10px;padding:18px}.dc h3{margin:0}.dc input{padding:10px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.dc label{font-size:13px;color:var(--muted)}.rw{display:flex;gap:8px;flex-wrap:wrap}.it{border:1px solid var(--line);border-radius:12px;padding:10px}
+.ph{aspect-ratio:1;border-radius:14px;background:var(--img);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row span:first-child{color:var(--muted)}
+.row b{font-weight:600;text-align:right}
+.tag{text-align:center;margin:10px 0 2px;font-weight:600;color:var(--acc)}
+.btn{margin-top:12px;border:0;border-radius:99px;padding:12px;font-size:15px;font-weight:600;background:var(--acc);color:var(--acc-fg);cursor:pointer}
+.form{margin-top:10px;display:none;flex-direction:column;gap:8px}
+.card.open .form{display:flex}
+.form label{font-size:13px;color:var(--muted)}
+.form input[type=number]{padding:10px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.form input[type=range]{width:100%;accent-color:var(--acc)}
+.msg{font-size:13px;color:var(--muted);min-height:16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chatlist{height:45vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px}
+.cm{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;max-width:88%;align-self:flex-start}
+.cm.me{align-self:flex-end;border-color:var(--acc)}
+.ch{font-size:12px;color:var(--muted)}.ch b{color:var(--acc)}.ct{font-size:15px;word-break:break-word}
+.dc select,.dc input[type=number]{padding:9px 10px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.crows{display:flex;flex-direction:column;gap:8px;margin:8px 0}.crow{display:flex;flex-direction:column;gap:6px}
+.l2{flex-wrap:nowrap}.l2 input{min-width:0;flex:1}.hd{justify-content:space-between;align-items:center}
+.res{border:1px solid var(--acc);border-radius:12px;padding:12px;text-align:center}.rd{color:var(--muted)}.rv{font-size:18px;font-weight:700;margin-top:4px}.rv.up{color:#2bb673}.rv.dn{color:#e5484d}
+dialog{max-height:90vh}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;position:relative}
+.bdg{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-style:normal;display:flex;align-items:center;justify-content:center;padding:0 4px}
+#bar{align-items:center}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+.rtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:10px;font-style:normal;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;border:1px solid currentColor}.r-main{color:#f0b429}.r-dev{color:var(--acc)}.r-mod{color:#2bb673}
+
+/* ---- neo 2026 ---- */
+html{background:#000}
+body{background:transparent;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--grad)}
+body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(59,114,236,.28),transparent 70%),radial-gradient(35% 30% at 85% 70%,rgba(77,127,238,.2),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,3%,0) scale(1.08)}}
+h1,h2,h3,.sec,.tag,.rv,.who{font-family:var(--fh)}
+h1{white-space:nowrap;flex-shrink:0;font-size:30px;font-weight:700;letter-spacing:-.04em;background:linear-gradient(90deg,#fff,#8aabf4 60%,#4a78e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.sub{letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.sec{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-top:18px;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+#q,.card,.note,.it,.res,.cm{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#q{transition:border-color .25s,box-shadow .25s}
+#q:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 4px rgba(106,148,241,.15),0 0 28px rgba(77,127,238,.25)}
+#bar{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:6px 8px;margin-bottom:10px}
+.sm{transition:transform .2s,background .25s,border-color .25s,box-shadow .25s}
+.sm:hover{transform:translateY(-2px);border-color:var(--acc)}.sm:active{transform:scale(.95)}
+.sm.on{background:linear-gradient(135deg,#8aabf4,#4176ed);color:#050e23;border-color:transparent;box-shadow:0 4px 18px rgba(67,120,238,.4)}
+#tabs .sm{font-family:var(--fh);font-weight:600;letter-spacing:-.01em}
+.card{background:var(--card);border-radius:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(132,166,243,.55);box-shadow:0 18px 40px -14px rgba(59,114,236,.55)}
+.card img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.05)}
+.card h2{font-weight:600;letter-spacing:-.02em}
+.card>img,.card>.ph,.card>.gfx{overflow:hidden}
+.card.an{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.row b{font-family:var(--fh);font-variant-numeric:tabular-nums}
+.btn{background:linear-gradient(135deg,#8aabf4,#4176ed);color:#050e23;font-family:var(--fh);transition:transform .2s,box-shadow .3s,filter .2s}
+.btn:hover{box-shadow:0 8px 26px rgba(67,120,238,.5);filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+dialog{background:var(--dlg);box-shadow:0 30px 80px rgba(3,14,37,.7)}
+dialog[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(3,8,18,.65);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.gfx{aspect-ratio:1;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#1c439a 0%,#08142f 62%,#030710 100%)}
+.gfx svg{width:78%;height:78%;filter:drop-shadow(0 0 16px rgba(95,140,240,.65));animation:flt 4s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-7px)}}
+.gfx .sp{transform-box:fill-box;transform-origin:center;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:10px}.card h2{font-size:15px}.row{font-size:13px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- v3 ---- */
+.stage{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#15357c 0%,#0a193b 60%,#030812 100%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;border-radius:0;background:none}
+.stage .ph{position:absolute;inset:0;z-index:1}
+.fs{position:absolute;top:100%;fill:none;stroke:#5987ef;stroke-width:1.6;opacity:0;filter:drop-shadow(0 0 4px #316bec) drop-shadow(0 0 9px #316bec);animation:fsw linear infinite}
+@keyframes fsw{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translate(var(--dx),-330px) rotate(200deg);opacity:0}}
+.th{flex:none;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#15357c,#08142f)}.th img{width:100%;height:100%;object-fit:cover}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;margin-top:8px;max-height:230px;overflow:auto}
+.pi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:11px;cursor:pointer;text-align:center}
+.nm{flex:1;min-width:0}.ts{gap:6px}.trr{flex-wrap:wrap;align-items:center}
+.tc{position:relative}.tq{position:absolute;right:0;bottom:0;font-style:normal;font-size:11px;background:#000a;color:#fff;border-radius:6px;padding:0 4px}
+.dc textarea{padding:10px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-family:inherit;resize:vertical}
+@media(max-width:520px){.ib{width:38px;height:38px}}
+.th{position:relative}
+.prisma .stage:not(.gp)::after,.prisma .th:not(.gp):not(.nz)::after,.th.pz::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,#ff9ec7,#ffc89e,#fff0a0,#a8f0b8,#9ee6ff,#b8b0ff,#ff9ec7);background-size:300% 100%;mix-blend-mode:color;opacity:.38;animation:prs 7s linear infinite}
+@keyframes prs{to{background-position:300% 0}}
+.prisma .stage:not(.gp) img,.prisma .th:not(.gp):not(.nz) img,.th.pz img{animation:prh 9s ease-in-out infinite}
+@keyframes prh{50%{filter:hue-rotate(35deg) saturate(1.15)}}
+.crow .ib{width:34px;height:34px}
+.pdh{display:flex;gap:12px;align-items:center}.pdh .nm{font-size:18px;font-weight:700}
+.cur{font-size:13px;color:var(--muted);line-height:1.4}.fl{font-size:14px;font-weight:600;margin-top:4px}.fl i{color:#ff6b8b;font-style:normal}
+.hint{font-size:12px;color:var(--muted);line-height:1.4}
+.ds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ds button{padding:12px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:16px;font-weight:600;cursor:pointer}
+.ds button.on{background:linear-gradient(135deg,#8aabf4,#4176ed);color:#050e23;border-color:transparent}
+.dsl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.quote{border-left:3px solid var(--acc);padding:6px 10px;font-size:14px;background:var(--bg);border-radius:0 8px 8px 0;white-space:pre-wrap;word-break:break-word;margin-top:6px}
+.chg{font-weight:700}.chg.up{color:#3ddc97}.chg.dn{color:#ff6b8b}
+.hp b{display:block;margin-top:8px}.hp p{margin:2px 0 0;font-size:14px;color:var(--muted);line-height:1.45}
+.sbar{display:flex;gap:8px;margin-bottom:12px}.sbar #q{flex:1;min-width:0;width:auto;margin:0}
+#sortSel{max-width:46%;padding:0 10px;font-size:15px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-family:inherit}
+
+/* ---- v4: заявки, обновления, понятность ---- */
+.grid>.msg{grid-column:1/-1;text-align:center;padding:24px 0;font-size:15px}
+.step{font-family:var(--fh);font-weight:600;font-size:14px;margin-top:8px}.step i{color:#ff6b8b;font-style:normal}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:12.5px;cursor:pointer;transition:border-color .2s,transform .15s}
+.chip:hover{border-color:var(--acc)}.chip:active{transform:scale(.95)}
+.pv{font-size:14px;min-height:20px;font-weight:600;color:var(--acc)}.pv.up{color:#3ddc97}.pv.dn{color:#ff6b8b}
+.dnl{font-size:13px;color:var(--acc);min-height:18px;text-align:center;font-weight:600}
+.cnt{font-size:12px;color:var(--muted);text-align:right}.cnt.bad{color:#ff6b8b}.cnt.ok{color:#3ddc97}
+.dc textarea{width:100%}
+.req{display:flex;flex-direction:column;gap:10px;border-radius:16px;padding:14px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+.cl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cv{font-family:var(--fh);font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.co{font-size:12px;color:var(--muted);margin-top:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts button{padding:12px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--line);font-family:var(--fh);transition:transform .15s,filter .2s,border-color .2s}
+.acts button:active{transform:scale(.97)}.acts button:disabled{opacity:.45;cursor:default}
+.bok{background:linear-gradient(135deg,#5ff0b0,#1fae78);color:#02150d;border-color:transparent!important}
+.bno{background:var(--bg);color:var(--fg)}.bno:hover{border-color:#ff6b8b}
+.emptyb{text-align:center;padding:26px 0;color:var(--muted)}
+.lp{margin-bottom:14px;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;font-family:var(--fh)}
+.lph .sm{padding:5px 12px;font-size:13px}
+.lr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+.lr .t{flex:1;min-width:0}.lr .nm2{font-weight:600}.lr .sub2{color:var(--muted);font-size:12px;margin-top:1px}
+.pill{align-self:center;margin-top:8px;padding:4px 12px;border-radius:99px;border:1px solid #ffb74d;color:#ffb74d;background:transparent;font-size:12px;cursor:pointer}
+.mypend{font-size:12px;color:var(--acc);text-align:center;margin-top:8px}
+.ds button{transition:background .2s,transform .15s}.ds button:active{transform:scale(.93)}
+
+/* ---- нет иконки: полупрозрачный ! ---- */
+.ph.ni,.th.ni{font-family:var(--fh);font-weight:700;color:rgba(255,255,255,.3);user-select:none}
+.ph.ni{font-size:clamp(56px,38%,110px)}
+.th.ni{line-height:1}
+
+/* ---- v5: fonts, clearer buttons ---- */
+:root{--fh:"Unbounded","Segoe UI",system-ui,sans-serif;--fb:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{font-family:var(--fb);font-weight:600}
+button,input,select,textarea{font-family:inherit}
+h1{font-weight:800;letter-spacing:-.03em}
+h2,h3,.sec,.tag,.step,.who{font-family:var(--fh)}
+.card h2{font-size:14px;font-weight:700;letter-spacing:0;line-height:1.3;overflow-wrap:anywhere}
+.sec{font-weight:700;letter-spacing:.14em}
+.tag{font-weight:600;letter-spacing:.08em}
+.row b{font-size:13px;font-weight:600}.row span:first-child{font-weight:600}
+.sub,.cl,.hint,.msg,.cur,.co,.ch,.lr,.cnt,.dsl,.pi{font-weight:600}
+.sm{font-weight:700;font-size:14px;padding:10px 18px;border-width:1.5px}
+.btn{font-weight:700;font-size:14px;padding:15px 18px;margin-top:14px;letter-spacing:.01em}
+.acts{gap:12px}.acts button{padding:14px}
+.chips,.rw,.ds,.pk{gap:10px}.dc{gap:14px}
+.dc>.sm{margin-top:6px;padding:13px}
+.dc>.btn{margin-top:4px}
+.ds button{padding:14px 0}
+.chip{padding:9px 14px;font-size:13px;font-weight:700}
+.pill{padding:8px 14px;font-weight:700;margin-bottom:2px}
+.grid{gap:16px}
+#tabs{gap:12px;margin:4px 0 16px}
+#tabs .sm{font-size:12.5px;padding:12px 18px}
+.sbar{gap:12px;margin-bottom:16px}
+#bar{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px 8px;padding:10px 12px;border-radius:22px;margin-bottom:16px}
+.bg{display:flex;align-items:stretch;gap:8px;padding-right:14px;margin-right:6px;border-right:1.5px solid var(--line)}
+.bg:last-child{border-right:0;padding-right:0;margin-right:0;margin-left:auto}
+.bg.st{border-right-color:#ff6b8b66}
+.ib.bb{flex-direction:column;width:auto;height:auto;min-width:72px;padding:10px 10px 8px;gap:6px;border-radius:14px}
+.ib.bb .lb{font-family:var(--fb);font-size:11px;font-weight:800;letter-spacing:.01em;line-height:1;white-space:nowrap}
+.ib.bb .bdg{top:-6px;right:-6px}
+.who{align-self:center;font-size:12px;font-weight:700;padding:0 8px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){
+  #bar{position:static;gap:10px 6px;padding:8px}
+  .bg{gap:6px;padding-right:8px;margin-right:2px}
+  .bg:last-child{margin-left:0}
+  .ib.bb{min-width:60px;padding:9px 6px 7px}
+  .ib.bb .lb{font-size:10px}
+  .grid{gap:12px}
+  .card h2{font-size:12.5px}.row b{font-size:12px}
+}
+
+
+/* ---- v7: depth ---- */
+:root{--nite:1}
+.card{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out,border-color .3s,box-shadow .35s;background-image:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.15),transparent 55%)}
+.card:hover{transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02);box-shadow:0 26px 44px -16px rgba(0,0,0,.65),0 0 26px rgba(77,127,238,.3)}
+.stage{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -18px 30px -12px rgba(0,0,0,.5),0 10px 18px -8px rgba(0,0,0,.6)}
+.btn,.sm.on,.ds button.on{box-shadow:0 5px 0 #14306e,0 10px 18px rgba(0,0,0,.35)}
+.btn:hover{box-shadow:0 5px 0 #14306e,0 12px 24px rgba(59,114,236,.5)}
+.btn:active,.sm.on:active,.ds button.on:active{transform:translateY(4px);box-shadow:0 1px 0 #14306e}
+.sm{box-shadow:0 3px 0 rgba(0,0,0,.32)}.sm:active{transform:translateY(3px);box-shadow:none}
+.sm.on{box-shadow:0 4px 0 #14306e,0 8px 16px rgba(59,114,236,.4)}
+#bar{position:sticky;border:0}
+.pk .pi{box-shadow:0 3px 0 rgba(0,0,0,.3)}
+dialog{box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 2px rgba(106,148,241,.35),0 0 40px rgba(77,127,238,.2)}
+@media(max-width:520px){#bar{position:relative}}
+
+/* ---- v8: no browser force-dark, tidy mobile bar ---- */
+:root{color-scheme:dark}
+:root[data-theme="dark"]{color-scheme:dark}
+@media(max-width:520px){
+  #bar{gap:8px;padding:10px}
+  .bg,.bg:last-child{flex:1 1 100%;border-right:0;padding:0;margin:0}
+  .ib.bb{flex:1 1 0;min-width:0;padding:9px 2px 7px}
+  .ib.bb .lb{font-size:9.5px}
+  .who{flex:1 1 0;min-width:0;text-align:center}
+}
+
+/* ---- waves background ---- */
+.waves{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(165deg,#000 0%,#050d1f 38%,#0d1e46 72%,#173c8d 100%)}
+.waves::before{content:"";position:absolute;inset:-30%;background:radial-gradient(40% 35% at 20% 25%,rgba(59,114,236,.28),transparent 70%),radial-gradient(35% 30% at 85% 70%,rgba(77,127,238,.2),transparent 70%);animation:wglow 18s ease-in-out infinite alternate}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:46vh;min-height:260px;will-change:transform}
+.waves .w1{animation:wmove 26s linear infinite;opacity:.55}
+.waves .w2{animation:wmove 38s linear infinite reverse;opacity:.4;height:56vh}
+.waves .w3{animation:wmove 54s linear infinite;opacity:.28;height:66vh}
+@keyframes wmove{to{transform:translateX(-50%)}}
+@keyframes wglow{to{transform:translate3d(6%,4%,0) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.waves svg,.waves::before{animation:none}}
+
+/* ---- Camera Tower Defense ---- */
+:root{--bg:#050B1C;--card:rgba(16,42,104,.3);--line:rgba(110,175,255,.3);--fg:#eaf3ff;--muted:#8fb0e6;--acc:#3d8bff;--acc-fg:#021028;--dlg:#08173a;--fh:"Pixelify Sans","Segoe UI",system-ui,sans-serif;--grad:radial-gradient(120% 70% at 85% -10%,#1b4fd8 0%,transparent 60%),radial-gradient(90% 60% at -10% 105%,#12409f 0%,transparent 60%),linear-gradient(180deg,#050B1C,#071634 60%,#050B1C)}
+html,body{overflow-x:hidden}
+body,button,input,select,textarea{font-family:"Pixelify Sans",system-ui,sans-serif}
+body{font-size:17px;padding:12px}
+.waves{opacity:.18}
+.card,.note,.lp,dialog,.sm,#q,#sortSel,.mrow .mb,.tile{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{align-items:center;gap:10px;margin:2px 0 12px}
+.ttl{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex-shrink:0;filter:drop-shadow(0 0 10px #3d8bff) drop-shadow(0 0 22px rgba(61,139,255,.6))}
+.tt{display:flex;flex-direction:column;min-width:0}
+h1{white-space:normal;font-size:clamp(20px,5.6vw,32px);line-height:1.05;letter-spacing:.01em;text-shadow:0 0 18px rgba(61,139,255,.7)}
+h1::after{display:none}
+.sub{text-transform:none;font-size:14px;letter-spacing:0;margin-top:2px}
+#hr{display:flex;align-items:center;gap:6px;flex-shrink:0}
+#hr .who{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.hb{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--fg)}
+.hb .lb{display:none}.hb.on{background:var(--acc);color:var(--acc-fg)}
+#bar{display:block;position:static;background:none;padding:0;margin-bottom:12px}
+.mrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mb{width:auto;height:auto;min-height:68px;flex-direction:column;gap:4px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,100,230,.28),rgba(14,36,92,.35));color:var(--fg);font-size:14px;box-shadow:0 0 18px -6px rgba(61,139,255,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.mb .lb{font-size:14px;line-height:1}
+.mb svg{width:26px;height:26px;color:#7db8ff}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{width:auto;height:auto;min-height:78px;flex-direction:column;gap:6px;padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:rgba(40,100,230,.18);color:var(--fg)}
+.tile.on{background:var(--acc);color:var(--acc-fg)}
+.tile .lb{font-size:13px;text-align:center;line-height:1.05}
+.tile svg{width:24px;height:24px}
+.card,.lp,.note{border-radius:22px;border-color:var(--line);box-shadow:0 0 0 1px rgba(110,175,255,.06),0 12px 34px -16px rgba(30,100,255,.55)}
+.note{display:flex;align-items:center;gap:10px;border-radius:99px;padding:11px 16px}
+.note::before{content:"i";flex:0 0 22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/22px "Pixelify Sans";text-align:center}
+.sbar{display:flex;gap:10px;margin-bottom:12px}
+#q{flex:1;min-width:0;margin:0;border-radius:99px;padding:13px 18px}
+#sortSel{border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:0 14px;font-size:15px;max-width:42%}
+.lp{background:linear-gradient(160deg,rgba(40,100,230,.3),rgba(10,28,76,.5));padding:14px 16px}
+dialog{background:var(--dlg);border-radius:24px;box-shadow:0 0 40px -8px rgba(61,139,255,.5)}
+.btn,.sm.on{box-shadow:0 0 18px -4px rgba(61,139,255,.8)}
+.sm{border-color:var(--line)}
+@media(max-width:420px){body{padding:10px}.mb{min-height:62px}.mb .lb{font-size:13px}#hr .who{display:none}}
+
+/* читаемость: пиксельный шрифт только в заголовках */
+:root{--muted:#a9c3f0;--fb:"Manrope","Segoe UI",system-ui,sans-serif}
+body,button,input,select,textarea{font-family:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif}
+body{font-size:15px;font-weight:500}
+h1,h2,h3,.sec,.tag,.rv,.who{font-family:"Pixelify Sans","Manrope",sans-serif}
+h1{font-weight:700}
+.sub{font-size:13px;font-weight:600;color:#a9c3f0}
+.mb,.mb .lb,.tile .lb{font-weight:700}
+.mb .lb{font-size:13px}
+.note,.card,.cm,.row,.dc label,.form label{font-weight:500}
+.note{font-size:14px;color:#cfe0ff;border-radius:18px}
+.note::before{font-family:"Manrope";line-height:22px}
+.hb{min-width:44px;width:44px;height:44px;border-radius:14px;background:rgba(40,100,230,.35);border:1px solid rgba(140,190,255,.55);color:#fff;box-shadow:0 0 14px -4px rgba(61,139,255,.8)}
+.hb svg{width:24px;height:24px;flex:none;stroke-width:2.1}
+.hb.on{background:var(--acc);color:#fff}
+.mb,.tile,.sm,.btn,.card,.lp,dialog,#q,#sortSel{border-radius:16px}
+.mb{border-radius:18px}
+#q,#sortSel{border-radius:14px}
+@media(max-width:420px){#hr{gap:5px}.hb{min-width:40px;width:40px;height:40px}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="sg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#dde5f6"/><stop offset="1" stop-color="#96a7cf"/></radialGradient><radialGradient id="cg" cx=".35" cy=".3"><stop offset="0" stop-color="#666"/><stop offset="1" stop-color="#111"/></radialGradient><linearGradient id="ng" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e8590c"/></linearGradient><linearGradient id="hatg" x1="0" x2="1"><stop offset="0" stop-color="#3b3f47"/><stop offset="1" stop-color="#0e1014"/></linearGradient><linearGradient id="redg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6190f8"/><stop offset="1" stop-color="#18419d"/></linearGradient></defs></svg><div class="waves" aria-hidden="true"><svg class="w3" viewBox="0 0 1440 200" preserveAspectRatio="none"><defs><linearGradient id="wg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b7eee"/><stop offset="1" stop-color="#14306e"/></linearGradient></defs><path d="M0 100 Q180 50 360 100 T720 100 T1080 100 T1440 100 V200 H0Z" fill="url(#wg3)"/></svg><svg class="w2" viewBox="0 0 1440 200" preserveAspectRatio="none"><defs><linearGradient id="wg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4176ed"/><stop offset="1" stop-color="#0e2557"/></linearGradient></defs><path d="M0 110 Q180 60 360 110 T720 110 T1080 110 T1440 110 V200 H0Z" fill="url(#wg2)"/></svg><svg class="w1" viewBox="0 0 1440 200" preserveAspectRatio="none"><defs><linearGradient id="wg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a94f1"/><stop offset="1" stop-color="#173c8d"/></linearGradient></defs><path d="M0 120 Q180 70 360 120 T720 120 T1080 120 T1440 120 V200 H0Z" fill="url(#wg1)"/></svg></div>
+<div class="wrap">
+<header><div class="ttl"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd4ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><path d="M32 2 38 26 62 32 38 38 32 62 26 38 2 32 26 26Z" fill="url(#lg)"/></svg><div class="tt"><h1>Camera Tower Defense</h1><span class="sub" id="sub"></span></div></div><div id="hr"></div></header>
+<div id="bar"></div>
+<div id="tabs"></div>
+<dialog id="dlg"></dialog>
+<div class="sbar"><input id="q" type="search" placeholder="Search unit or item" aria-label="Search unit or item"><select id="sortSel" aria-label="Sort"></select></div>
+<div class="note" id="note">Units and items are not rated yet. Suggest a price and tell us how wanted the unit is: we show the average of all offers.</div>
+<div class="lp" id="lp" style="display:none"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+var IMG={};
+var GFX={};
+var U=[];
+var CFG={databaseURL:"https://speakerstdvalue-default-rtdb.europe-west1.firebasedatabase.app",projectId:"speakerstdvalue"};
+var MIN=2,MAX=3,AH="dca0ab956b399431fb36170aa9a7e57aaf0a694ddf415542ac0ae543a895c879";
+var D={ru:{sub:"ценность юнитов и items",ph:"Поиск юнита или item",note:"Цена ставится сама: когда админ одобрит 2 предложения игроков, берём среднее.",offline:"Нет связи с базой: чат и предложения не работают, остальное работает.",units:"Юниты",gp:"Items",price:"Цена",need:"Нужность",offers:"Предложений",rated:"По мнению игроков",none:"Не оценён",prop:"Предложить цену",set:"Установить",send:"Отправить",settings:"Настройки",lang:"Язык",theme:"Тема",dark:"Тёмная",light:"Светлая",adm:"Администрация",apass:"Пароль администратора",enter:"Войти",bad:"Неверный пароль",inbox:"Предложения игроков",empty:"Новых предложений нет",ok:"Принять",no:"Отклонить",sent:"Отправлено админу на проверку",pend:"На проверке",err:"Ошибка",close:"Закрыть",num:"Введи цену числом",admout:"Выйти из админки",saved:"Сохранено",nick:"Ник",nickph:"Твой ник (2–20 символов)",nickbad:"Ник: 2–20 символов (буквы, цифры, _ -)",save:"Сохранить",chat:"Чат",calc:"Калькулятор",chatempty:"Сообщений пока нет. Напиши первым!",msgph:"Сообщение…",give:"Я отдаю",get:"Мне дают",add:"Добавить предмет",pick:"— выбрать —",own:"Гемы (1 гем = 1)",qty:"Кол-во",total:"Итого",diff:"Разница",fair:"Обмен равный",plus:"Ты в плюсе на",minus:"Ты в минусе на",clear:"Очистить",needNick:"Сначала задай ник",reg:"Регистрация",login:"Войти",out:"Выйти",pass:"Пароль (от 4 символов)",taken:"Этот ник уже занят",wrongpw:"Неверный ник или пароль",passbad:"Пароль: минимум 4 символа",admins:"Админы",admnick:"Ник нового админа",addadm:"Назначить",noadm:"Назначенных админов нет",admnote:"Админ получает права, когда войдёт под своим ником.",tabBase:"Базовая · оценка игроков",tabAdm:"Оценка админов",cur:"Валюта",pprice:"Цена по игрокам",aval:"Оценка админов"},
+en:{sub:"unit and item values",ph:"Search unit or item",note:"Values set themselves: once the admin approves 2 player offers, we take the average.",offline:"No connection to the database: chat and offers are off, the rest works.",units:"Units",gp:"Items",price:"Price",need:"Demand",offers:"Offers",rated:"Players' opinion",none:"Not rated",prop:"Suggest price",set:"Set",send:"Send",settings:"Settings",lang:"Language",theme:"Theme",dark:"Dark",light:"Light",adm:"Administration",apass:"Admin password",enter:"Enter",bad:"Wrong password",inbox:"Player offers",empty:"No new offers",ok:"Approve",no:"Reject",sent:"Sent to admin for review",pend:"Pending",err:"Error",close:"Close",num:"Enter a number",admout:"Leave admin",saved:"Saved",nick:"Nickname",nickph:"Your nickname (2-20 chars)",nickbad:"Nick: 2-20 chars (letters, digits, _ -)",save:"Save",chat:"Chat",calc:"Calculator",chatempty:"No messages yet. Say hi!",msgph:"Message…",give:"I give",get:"I get",add:"Add item",pick:"— choose —",own:"Gems (1 gem = 1)",qty:"Qty",total:"Total",diff:"Difference",fair:"Even trade",plus:"You gain",minus:"You lose",clear:"Clear",needNick:"Set a nickname first",reg:"Sign up",login:"Log in",out:"Log out",pass:"Password (4+ chars)",taken:"This nick is taken",wrongpw:"Wrong nick or password",passbad:"Password: 4+ chars",admins:"Admins",admnick:"New admin nickname",addadm:"Appoint",noadm:"No appointed admins",admnote:"An admin gets rights after logging in with their nick.",tabBase:"Base · players' rating",tabAdm:"Admins' rating",cur:"Currency",pprice:"Players' price",aval:"Admins' rating"}};
+Object.assign(D.ru,{note:"Цена ставится сама: когда админ одобрит 2 предложения игроков, берём среднее. Дальше цена пересчитывается после каждых новых 2 одобренных.",trade:"Трейды",dm:"Сообщения",report:"Жалоба",reports:"Жалобы",newtrade:"Создать трейд",others:"Другие предложения",wantl:"Хочу получить",publish:"Выставить трейд",tfill:"Добавь предметы в обе части",tmax:"Максимум 5 активных трейдов",tdone:"Трейд выставлен",tempty:"Трейдов пока нет",you:"ты",del:"Удалить",rwho:"На кого жалоба (ник)",rwhat:"Что случилось",rshort:"Опиши подробнее (от 5 символов)",rsent:"Жалоба отправлена админам",rempty:"Жалоб нет",rdone:"Решено",dmempty:"Личных диалогов пока нет"});
+Object.assign(D.en,{note:"Values set themselves: once the admin approves 2 player offers, we take the average. After that it is recalculated for every new 2 approved.",trade:"Trades",dm:"Messages",report:"Report",reports:"Reports",newtrade:"New trade",others:"Other offers",wantl:"I want",publish:"Post trade",tfill:"Add items to both sides",tmax:"Max 5 active trades",tdone:"Trade posted",tempty:"No trades yet",you:"you",del:"Delete",rwho:"Who (nickname)",rwhat:"What happened",rshort:"Describe it (5+ chars)",rsent:"Report sent to admins",rempty:"No reports",rdone:"Resolved",dmempty:"No conversations yet"});
+Object.assign(D.ru,{prisma:"Призма режим (цены ×1.2)"});Object.assign(D.en,{prisma:"Prisma mode (prices ×1.2)"});
+var PR=false;try{PR=localStorage.getItem("ssd_prisma")==="1"}catch(e){}
+function isItem(id){return U.some(function(u){return u[0]===id&&u[2]})}
+var PRM=1.2;function PM(id){return PR&&!isItem(id)?PRM:1}
+function prismaToggle(){PR=!PR;try{localStorage.setItem("ssd_prisma",PR?"1":"")}catch(e){}document.documentElement.classList.toggle("prisma",PR);bar();render()}
+Object.assign(D.ru,{calcmp:"Цены игроков",calcma:"Цены админов"});Object.assign(D.en,{calcmp:"Player values",calcma:"Admin values"});
+Object.assign(D.ru,{admrole:"Админ",modrole:"Модератор",mkadm:"Сделать админом",mkmod:"Сделать модератором",reply:"Ответить",admnote:"Права включаются, когда человек войдёт под своим ником. Админ может почти всё, кроме назначения админов. Модератор только принимает или отклоняет заявки и отвечает на жалобы."});
+Object.assign(D.en,{admrole:"Admin",modrole:"Moderator",mkadm:"Make admin",mkmod:"Make moderator",reply:"Reply",admnote:"Rights apply once the person logs in with their nick. An admin can do almost everything except appoint admins. A moderator only approves or rejects offers and replies to reports."});
+Object.assign(D.ru,{sdef:"По умолчанию",spa:"Цена: меньше → больше",spd:"Цена: больше → меньше",sda:"Нужность: меньше → больше",sdd:"Нужность: больше → меньше",saz:"Название А–Я"});
+Object.assign(D.en,{sdef:"Default",spa:"Price: low → high",spd:"Price: high → low",sda:"Demand: low → high",sdd:"Demand: high → low",saz:"Name A–Z"});
+var SORT="def";try{SORT=localStorage.getItem("ssd_sort")||"def"}catch(e){}
+function sorted(){var a=U.slice(),adm=tab==="adm",ix={};U.forEach(function(u,i){ix[u[0]]=i});
+  function v(u){var s=values[(adm?"a_":"")+u[0]];return s&&s.p>0?s:null}
+  a.sort(function(x,y){var gx=x[2]?1:0,gy=y[2]?1:0;if(gx!==gy)return gx-gy;
+    if(SORT==="def")return ix[x[0]]-ix[y[0]];if(SORT==="az")return x[1].localeCompare(y[1]);
+    var vx=v(x),vy=v(y);if(!vx&&!vy)return ix[x[0]]-ix[y[0]];if(!vx)return 1;if(!vy)return -1;
+    if(SORT==="pa")return vx.p-vy.p;if(SORT==="pd")return vy.p-vx.p;if(SORT==="da")return vx.d-vy.d;return vy.d-vx.d});
+  return a}
+function fillSort(){var s=document.getElementById("sortSel");if(!s)return;s.innerHTML="";
+  ["sdef","spa","spd","sda","sdd","saz"].forEach(function(k){var o=document.createElement("option");o.value=k.slice(1)==="def"?"def":k.slice(1);o.textContent=t(k);s.appendChild(o)});
+  s.value=SORT;s.onchange=function(){SORT=s.value;try{localStorage.setItem("ssd_sort",SORT)}catch(e){}window.__an=1;render()}}
+var _ap=apply;apply=function(){_ap();fillSort()};
+Object.assign(D.ru,{note:"Цена ставится сама: игроки предлагают, админ принимает, и после 2 принятых предложений берём среднее. Нажми «?» вверху, чтобы узнать подробнее.",none:"Не оценён · будь первым",now:"Сейчас",notrated:"Ещё не оценён. Твоё предложение будет первым.",admref:"Ориентир админов",pdinfo:"Админ проверит предложение. Когда принято 2 предложения, цена становится средним.",pdadm:"Значение сразу попадёт на сайт и в историю обновлений.",pph:"Например 5000",dneed:"Насколько нужен юнит",dlow:"1: почти никому",dhigh:"10: все хотят",rlabel:"Почему ты так считаешь?",rlabela:"Причина (по желанию)",rph:"Например: на прошлой неделе меняли за 5000, все просят его в трейдах",rneed:"Напиши причину, минимум 10 символов",pickd:"Выбери нужность от 1 до 10",sendadm:"Отправить админам",edit:"Изменить предложение",noreason:"Причина не указана",logt:"Последние обновления",loginfo:"Последние изменения цен: что изменилось и кем.",logempty:"Обновлений пока нет",bysys:"Среднее по",offersw:"предложениям",byhand:"Вручную:",help:"Как это работает"});
+Object.assign(D.en,{note:"Prices set themselves: players suggest, an admin approves, and after 2 approved offers we take the average. Tap «?» above for details.",none:"Not rated · be first",now:"Now",notrated:"Not rated yet. Yours will be the first.",admref:"Admin reference",pdinfo:"An admin will review it. After 2 approved offers the price becomes the average.",pdadm:"The value goes live at once and into the update history.",pph:"E.g. 5000",dneed:"How wanted is the unit",dlow:"1: almost nobody",dhigh:"10: everyone wants it",rlabel:"Why do you think so?",rlabela:"Reason (optional)",rph:"E.g. traded for 5000 last week, everyone asks for it",rneed:"Write a reason, 10+ characters",pickd:"Pick demand from 1 to 10",sendadm:"Send to admins",edit:"Edit offer",noreason:"No reason given",logt:"Latest updates",loginfo:"Latest price changes: what changed and by whom.",logempty:"No updates yet",bysys:"Average of",offersw:"offers",byhand:"Manually:",help:"How it works"});
+
+Object.assign(D.ru,{note:"Цена ставится сама: игроки предлагают, админ одобряет, и когда одобрено 2 предложения, берём среднее арифметическое. Нажми «?» вверху, чтобы узнать подробнее.",offers:"Учтено предложений",pdinfo:"Админ проверит заявку. Когда одобрено 2 предложения, цена становится средним арифметическим.",myprop:"Ты уже отправлял заявку на этого юнита. Новая заменит старую.",step1:"1. Сколько он стоит?",step2:"2. Насколько он нужен? (1–10)",step3:"3. Почему ты так считаешь?",step3a:"3. Комментарий (по желанию)",pv:"Твоя цена",vsnow:"к текущей",pq:"Быстро от текущей цены:",cntneed:"Нужно ещё символов:",inboxinfo:"Каждое одобренное предложение идёт в среднее. Когда одобрено 2, цена на сайте обновляется сама.",was:"было",first:"первая цена",nores:"Ничего не найдено",all:"Все",reqs:"Заявок",lpempty:"Обновлений цен пока нет",apby:"одобрил",loginfo:"Последние изменения цены и нужности: что изменилось, на сколько процентов и кто это сделал.",num:"Введи цену числом больше нуля"});
+Object.assign(D.en,{note:"Prices set themselves: players suggest, an admin approves, and once 2 offers are approved we take the arithmetic mean. Tap «?» above for details.",offers:"Offers counted",pdinfo:"An admin will review the request. Once 2 offers are approved, the price becomes their average.",myprop:"You already sent a request for this unit. A new one replaces the old.",step1:"1. What is it worth?",step2:"2. How wanted is it? (1–10)",step3:"3. Why do you think so?",step3a:"3. Comment (optional)",pv:"Your price",vsnow:"vs current",pq:"Quick, from current price:",cntneed:"Characters to go:",inboxinfo:"Every approved offer goes into the average. Once 2 are approved, the price on the site updates itself.",was:"was",first:"first price",nores:"Nothing found",all:"All",reqs:"Requests",lpempty:"No price updates yet",apby:"approved by",loginfo:"Latest changes to price and demand: what changed, by how many percent and who did it.",num:"Enter a number above zero"});
+var DN={ru:["Почти никто не хочет","Мало кто хочет","Хотят немногие","Ниже среднего","Средний спрос","Выше среднего","Многие хотят","Очень хотят","Почти все хотят","Все хотят, уходит сразу"],en:["Almost nobody wants it","Few want it","A handful want it","Below average","Average demand","Above average","Many want it","Really wanted","Almost everyone wants it","Everyone wants it, sells at once"]};
+var RC={ru:["Недавно меняли за такую цену","Его все просят в трейдах","Выпадает очень редко","Почти никто не берёт"],en:["Traded at this price recently","Everyone asks for it in trades","Very rare drop","Almost nobody takes it"]};
+function dts(x){return new Date(x||0).toLocaleString(L==="en"?"en-GB":"ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+function pct(o,n){return o>0?Math.round((n-o)/o*100):null}
+function propView(u,sid,adm){var s=values[sid],my=adm?null:mine[u[0]],ad=values["a_"+u[0]],cp=s&&s.p>0?s.p:0;
+ show("prop",function(c){
+  var hd=E("div",null,"pdh"),tx=E("div");hd.appendChild(thumb(u[0],64));tx.appendChild(E("div",u[1],"nm"));
+  tx.appendChild(E("div",s?t("now")+": "+fmt(s.p)+" · "+s.d+"/10"+(s.lt?" ("+dts(s.lt)+")":""):t("notrated"),"cur"));
+  if(!adm&&ad&&ad.p>0)tx.appendChild(E("div",t("admref")+": "+fmt(ad.p),"cur"));
+  hd.appendChild(tx);c.appendChild(hd);c.appendChild(E("div",t(canP?"pdadm":"pdinfo"),"hint"));
+  if(my)c.appendChild(E("div","⏳ "+t("myprop"),"hint"));
+  function st(k,req){var d=E("div",t(k),"step");if(req)d.appendChild(E("i"," *"));return d}
+  var pr=E("input");pr.type="number";pr.min="0";pr.inputMode="numeric";pr.placeholder=t("pph");
+  var pv=E("div",null,"pv");
+  function upd(){var p=parseFloat(pr.value);pv.className="pv";if(pr.value===""||!(p>=0)){pv.textContent="";return}
+    var pc=cp?pct(cp,p):null;pv.textContent=t("pv")+": "+fmt(p)+(pc!==null?" ("+(pc>0?"+":"")+pc+"% "+t("vsnow")+")":"");if(pc)pv.className="pv "+(pc>0?"up":"dn")}
+  pr.oninput=upd;
+  var dsel=0,dd=E("div",null,"ds"),bs=[],dnl=E("div",null,"dnl");
+  function pick(n){dsel=n;bs.forEach(function(b,i){b.className=i+1===n?"on":""});dnl.textContent=n?n+"/10 · "+(DN[L]||DN.ru)[n-1]:""}
+  for(var i=1;i<=10;i++)(function(n){var b=E("button",String(n),"",function(){pick(n)});bs.push(b);dd.appendChild(b)})(i);
+  var rs=E("textarea"),ct=E("div",null,"cnt"),m=E("div",null,"msg");rs.maxLength=400;rs.rows=4;rs.placeholder=t("rph");
+  function cnt(){var n=rs.value.trim().length;if(canP){ct.textContent=rs.value.length+"/400";ct.className="cnt";return}
+    ct.textContent=n>=10?"✓ "+rs.value.length+"/400":t("cntneed")+" "+(10-n);ct.className="cnt "+(n>=10?"ok":"bad")}
+  rs.oninput=cnt;
+  var pre=my||(canP&&s?s:null);if(pre){pr.value=pre.p;pick(Math.round(pre.d));if(my&&my.r)rs.value=my.r}
+  c.appendChild(st("step1",1));c.appendChild(pr);
+  if(cp){c.appendChild(E("div",t("pq"),"hint"));var qc=E("div",null,"chips");[-20,-10,10,20].forEach(function(x){qc.appendChild(E("button",(x>0?"+":"")+x+"%","chip",function(){pr.value=Math.max(1,Math.round(cp*(1+x/100)));upd()}))});c.appendChild(qc)}
+  c.appendChild(pv);
+  c.appendChild(st("step2",1));c.appendChild(dd);
+  var lb=E("div",null,"dsl");lb.appendChild(E("span",t("dlow")));lb.appendChild(E("span",t("dhigh")));c.appendChild(lb);c.appendChild(dnl);
+  c.appendChild(st(canP?"step3a":"step3",!canP));
+  var rc=E("div",null,"chips");(RC[L]||RC.ru).forEach(function(x){rc.appendChild(E("button",x,"chip",function(){var v=rs.value.trim();rs.value=((v?v+". ":"")+x).slice(0,400);cnt();rs.focus()}))});c.appendChild(rc);
+  c.appendChild(rs);c.appendChild(ct);upd();cnt();
+  c.appendChild(E("button",canP?t("set"):t("sendadm"),"btn",function(){
+    var p=parseFloat(pr.value),r=rs.value.trim();
+    if(!(p>=0)||(!canP&&!(p>0))){m.textContent=t("num");return}if(!dsel){m.textContent=t("pickd");return}
+    if(!canP&&r.length<10){m.textContent=t("rneed");rs.focus();return}if(!db){m.textContent=t("offline");return}
+    var w=canP?db.ref("values/"+sid).set({p:p,d:dsel,n:(s&&s.n)||0,lt:Date.now()}).then(function(){return db.ref("log").push({id:u[0],a:adm?1:0,o:s?s.p:null,od:s?s.d:null,p:p,d:dsel,k:"adm",by:nick||"admin",r:r,t:Date.now()})}):db.ref("proposals/"+uid+"/"+u[0]).set({p:p,d:dsel,r:r,nick:nick||"user",t:Date.now()});
+    w.then(function(){m.textContent=t(canP?"saved":"sent");setTimeout(function(){dlg.close()},800)},function(){m.textContent=t("err")})}));
+  c.appendChild(m)},true)}
+Object.assign(D.ru,{cpnews:"Скопировать для Дискорда",cpall:"Скопировать всё",cpdone:"Скопировано ✓",cpnone:"Новых изменений нет",cplast:"Последнее копирование",cpnever:"ещё не копировали",cpfail:"Не удалось скопировать"});
+Object.assign(D.en,{cpnews:"Copy for Discord",cpall:"Copy all",cpdone:"Copied ✓",cpnone:"No new changes",cplast:"Last copied",cpnever:"never",cpfail:"Copy failed"});
+function newsText(list){var m={},ord=[],B=[],A=[],G=":Gem:";
+  list.slice().reverse().forEach(function(x){var k=(x.a?"a":"b")+x.id;if(!m[k]){m[k]={id:x.id,a:x.a,o:x.o,p:x.p};ord.push(k)}else m[k].p=x.p});
+  ord.forEach(function(k){var e=m[k];if(e.o===e.p)return;(e.a?A:B).push(name(e.id)+" "+(e.o>0?Math.round(e.o)+G+" ->":"")+Math.round(e.p)+G)});
+  var out=B.join("\n");if(A.length)out+=(B.length?"\n\n":"")+t("aval")+":\n"+A.join("\n");return out}
+function copyNews(btn,all){var sn=all?0:(+ls("ssd_newscopy")||0),mx=0,old=btn.textContent;
+  logs.forEach(function(x){if(x.t>mx)mx=x.t});
+  function flash(m){btn.textContent=m;setTimeout(function(){btn.textContent=old},1800)}
+  var tx=newsText(logs.filter(function(x){return x.t>sn}));
+  if(!tx){if(!all&&mx)ls("ssd_newscopy",String(mx));flash(t("cpnone"));return}
+  var full="Value news\n\n—\n\n"+tx;
+  function ok(){if(!all&&mx)ls("ssd_newscopy",String(mx));flash(t("cpdone"))}
+  function fb(){var ta=document.createElement("textarea");ta.value=full;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}ta.remove();r?ok():flash(t("cpfail"))}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(ok,fb);else fb()}
+var logs=[],offL=null;
+function watchLog(){if(offL){offL();offL=null}logs=[];if(!(isStaff&&db)){bar();return}
+  var r=db.ref("log").limitToLast(40),f=r.on("value",function(s){logs=[];s.forEach(function(c){logs.push(c.val())});logs.reverse();bar();if(dlg.open&&dlg.dataset.k==="log")logView()},function(){});offL=function(){r.off("value",f)}}
+function logNew(){var sn=+ls("ssd_logseen")||0;return logs.filter(function(x){return x.t>sn}).length}
+function chipEl(pc){return E("span",(pc>0?"+":"")+pc+"%","chg "+(pc>0?"up":pc<0?"dn":""))}
+function cellEl(g,l,nv,ov,ch){var d=E("div",null,"cc");d.appendChild(E("div",l,"cl"));d.appendChild(E("div",nv,"cv"));var o=E("div",ov,"co");if(ch){o.appendChild(document.createTextNode(" "));o.appendChild(ch)}d.appendChild(o);g.appendChild(d)}
+function logMeta(x){return x.k==="auto"?t("bysys")+" "+(x.n||"")+" "+t("offersw")+(x.by?" · "+t("apby")+" "+x.by:""):t("byhand")+" "+(x.by||"")}
+function drawLogPanel(){var p=$("lp");if(!p)return;p.innerHTML="";
+  if(!(isStaff&&db)){p.style.display="none";return}p.style.display="";
+  var h=E("div",null,"lph");h.appendChild(E("b",t("logt")));h.appendChild(E("button",t("all"),"sm",logView));var cb=E("button",t("cpnews"),"sm on",function(){copyNews(cb,false)});h.appendChild(cb);p.appendChild(h);
+  if(!logs.length){p.appendChild(E("div",t("lpempty"),"msg"));return}
+  logs.slice(0,4).forEach(function(x){var r=E("div",null,"lr"),tt=E("div",null,"t"),pc=pct(x.o,x.p),l1=E("div",null,"nm2");
+    r.appendChild(thumb(x.id,34));l1.appendChild(document.createTextNode(name(x.id)+(x.a?" · "+t("aval"):"")+": "+(x.o>0?fmt(x.o)+" → ":"")+fmt(x.p)+" "));if(pc)l1.appendChild(chipEl(pc));
+    tt.appendChild(l1);tt.appendChild(E("div",t("need")+": "+(x.od!=null?x.od+" → ":"")+x.d+"/10 · "+logMeta(x)+" · "+dts(x.t),"sub2"));r.appendChild(tt);p.appendChild(r)})}
+function logView(){show("log",function(c){c.appendChild(E("h3",t("logt")));c.appendChild(E("div",t("loginfo"),"hint"));
+  var cr=E("div",null,"rw"),b1=E("button",t("cpnews"),"sm on",function(){copyNews(b1,false)}),b2=E("button",t("cpall"),"sm",function(){copyNews(b2,true)});cr.appendChild(b1);cr.appendChild(b2);c.appendChild(cr);
+  var lc=+ls("ssd_newscopy")||0;c.appendChild(E("div",t("cplast")+": "+(lc?dts(lc):t("cpnever")),"hint"));
+  if(!logs.length)c.appendChild(E("div",t("logempty"),"emptyb"));
+  logs.forEach(function(x){var b=E("div",null,"it req"),hd=E("div",null,"pdh"),tx=E("div"),g=E("div",null,"cmp"),pc=pct(x.o,x.p),dd=x.od!=null?Math.round((x.d-x.od)*10)/10:null;
+    hd.appendChild(thumb(x.id,44));tx.appendChild(E("div",name(x.id)+(x.a?" · "+t("aval"):""),"nm"));tx.appendChild(E("div",logMeta(x)+" · "+dts(x.t),"cur"));hd.appendChild(tx);b.appendChild(hd);
+    cellEl(g,t("price"),fmt(x.p),x.o>0?t("was")+": "+fmt(x.o):t("first"),pc?chipEl(pc):null);
+    cellEl(g,t("need"),x.d+"/10",x.od!=null?t("was")+": "+x.od:"—",dd?E("span",(dd>0?"+":"")+dd,"chg "+(dd>0?"up":"dn")):null);
+    b.appendChild(g);if(x.r)b.appendChild(E("div",x.r,"quote"));c.appendChild(b)});
+  ls("ssd_logseen",String(Date.now()));bar()},true)}
+var HP={ru:[["Что это","Список ценности юнитов и items из игры. Цены сначала пустые, их ставят сами игроки."],["Как появляется цена","Игрок отправляет предложение, модератор или выше проверяет и принимает. Раз в 4 часа цена становится средним по всем принятым за этот период."],["Как предложить цену","Нажми «Предложить цену» на карточке (нужен ник). Укажи цену, выбери нужность от 1 до 10 и напиши, почему так считаешь. Причина обязательна: по ней админ решает, принимать или нет."],["Что значит нужность","1: почти никто не хочет юнита. 10: его хотят все и он быстро уходит в трейдах."],["Оценка админов","Вкладка с ориентиром от админов. Она нужна, пока игроки не набрали свои предложения."],["Калькулятор и трейды","Калькулятор показывает, выгоден ли обмен: выбирай иконки, количество и цены (игроков или админов). Можно добавить «Гемы» и вписать любое количество: 1 гем = 1 единице валюты на сайте. В трейдах выставляй, что отдаёшь и что хочешь, и пиши игрокам в личные сообщения."],["Призма","Кнопка с призмой включает режим призмы: цены юнитов ×1.2. На items не действует. В калькуляторе призму можно ставить каждому юниту отдельно."],["Жалобы","Флажок: сообщи админам о нарушителе или проблеме."],["Для админов","Блок «Последние обновления» под поиском и кнопка с часами показывают, что изменилось в ценах, на сколько процентов и кто это сделал. В заявках сразу видно, чем предложение отличается от текущей цены."]],
+en:[["What is this","A value list for units and items from the game. Prices start empty and are set by players."],["How a price appears","A player sends an offer, a moderator or higher approves it. Every 4 hours the price becomes the average of all offers approved in that period."],["How to suggest a price","Tap Suggest price on a card (nickname needed). Enter a price, pick demand from 1 to 10 and explain why. The reason is required: admins use it to decide."],["What demand means","1: almost nobody wants the unit. 10: everyone wants it and it sells fast in trades."],["Admin values","A tab with admin reference values, useful until players gather their own offers."],["Calculator and trades","The calculator shows whether a swap is fair: pick icons, amounts and prices (players or admins). You can add Gems and type any amount: 1 gem = 1 of the site currency. In trades post what you give and want, then message players privately."],["Prisma","The prism button turns on prisma mode: unit prices ×1.2. Items are not affected. In the calculator you can set prisma per unit."],["Reports","The flag: tell admins about a rule breaker or a problem."],["For admins","The «Latest updates» block under search and the clock button show what changed in prices, by how many percent and who did it. Requests show how an offer differs from the current price."]]};
+function helpView(){show("help",function(c){c.appendChild(E("h3",t("help")));(HP[L]||HP.ru).forEach(function(x){var b=E("div",null,"hp");b.appendChild(E("b",x[0]));b.appendChild(E("p",x[1]));c.appendChild(b)});c.appendChild(E("button",(RL[L]||RL.ru).h,"sm",rulesView))},true)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var L=ls("ssd_lang")||"en",TH="dark";
+function t(k){return(D[L]&&D[L][k])||D.ru[k]||k}
+function $(i){return document.getElementById(i)}
+function E(tag,txt,cls,fn){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
+var grid=$("grid"),qEl=$("q"),note=$("note"),dlg=$("dlg"),barEl=$("bar");
+var uid=ls("ssd_uid");if(!uid){uid="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls("ssd_uid",uid)}
+var nick=(ls("ssd_reg")&&ls("ssd_nick"))||"";
+function lsd(k){try{localStorage.removeItem(k)}catch(e){}}
+var tab=ls("ssd_tab")==="adm"?"adm":"base",tabsEl=document.getElementById("tabs");
+function tabs(){tabsEl.innerHTML="";[["base","tabBase"],["adm","tabAdm"]].forEach(function(x){tabsEl.appendChild(E("button",t(x[1]),"sm"+(tab===x[0]?" on":""),function(){tab=x[0];ls("ssd_tab",tab);open=null;window.__an=0;tabs();render();window.__an=1}))})}
+var values={},mine={},inbox=[],chatMsgs=[],chatList=null,open=null,isAdm=false,isVM=false,canP=false,isMain=false,isNA=false,isMod=false,isStaff=false,roleNA="",admMap={},db=null,offI=null,offP=null,offA=null,offAL=null,admList=[];
+isMain=ls("ssd_admh")===AH;try{sessionStorage.removeItem("ssd_adm")}catch(e){}
+isAdm=isMain;
+try{firebase.initializeApp(CFG);db=firebase.database()}catch(e){db=null}
+function fmt(n){return Math.round(n).toLocaleString(L==="ru"?"ru-RU":"en-US")}
+function theme(v){TH=v;ls("ssd_theme",v);document.documentElement.setAttribute("data-theme",v)}
+function apply(){document.documentElement.lang=L;$("sub").textContent=t("sub");qEl.placeholder=t("ph");qEl.setAttribute("aria-label",t("ph"));note.textContent=db?t("note"):t("offline")}
+function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve("")}}
+function show(k,fn,wide){dlg.dataset.k=k;dlg.style.width=wide?"520px":"380px";chatList=null;tradeList=null;dmDetach();dlg.innerHTML="";var c=E("div",null,"dc");fn(c);var x=E("button",t("close"),"sm",function(){dlg.close()});if(k==="log"){x.style.cssText="position:sticky;top:0;z-index:5;align-self:flex-end;background:var(--dlg)";c.insertBefore(x,c.firstChild)}else c.appendChild(x);dlg.appendChild(c);if(!dlg.open)dlg.showModal()}
+dlg.addEventListener("close",function(){chatList=null;tradeList=null;dmDetach()});
+var IC={
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8"/><path d="M8.5 11.5h1M12 11.5h1M15.5 11.5h0M8.5 15h1M12 15h1M15.5 15h0M8.5 18h1M12 18h4"/>',
+inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/>',
+crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+userplus:'<circle cx="10" cy="8" r="4"/><path d="M2.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/><path d="M19 4v6M16 7h6"/>',
+login:'<path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
+logout:'<path d="M10 4H5v16h5"/><path d="M21 12H10M17 8l4 4-4 4"/>'};
+IC.trade='<path d="M4 8h15M15 4l4 4-4 4"/><path d="M20 16H5M9 12l-4 4 4 4"/>';
+IC.mail='<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>';
+IC.flag='<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>';
+IC.alert='<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5h0"/>';
+IC.prism='<path d="M12 4l8 14H4z"/><path d="M2 12h6"/><path d="M15 13l6-2M15.5 15.5l5.5 1"/>';
+IC.clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>';
+IC.help='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h0"/>';
+IC.more='<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
+IC.plus='<path d="M12 5v14M5 12h14"/>';
+var SL={en:{help:"Help",prism:"Prisma",chat:"Chat",calc:"Calculator",trade:"Trades",mail:"Messages",flag:"Report",inbox:"Offers",alert:"Reports",clock:"Updates",crown:"Team",plus:"Dev",gear:"Settings",userplus:"Sign up",login:"Log in",logout:"Log out"},ru:{help:"Справка",prism:"Призма",chat:"Чат",calc:"Калькулятор",trade:"Трейды",mail:"Сообщения",flag:"Жалоба",inbox:"Заявки",alert:"Жалобы",clock:"Журнал",crown:"Команда",plus:"Разраб",gear:"Настройки",userplus:"Регистрация",login:"Войти",logout:"Выйти"}};
+function ib(n,label,cls,fn,badge){
+  var b=E("button",null,"sm ib"+(cls?" "+cls:""),fn);b.title=label;b.setAttribute("aria-label",label);
+  b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>';
+  if(/(^| )bb( |$)/.test(cls||""))b.appendChild(E("span",(SL[L]||SL.en)[n],"lb"));
+  if(badge!=null&&badge>0)b.appendChild(E("i",String(badge),"bdg"));
+  return b;
+}
+function bar(){
+  tabs();drawLogPanel();barEl.innerHTML="";
+  var hr=document.getElementById("hr");hr.innerHTML="";
+  function IB(par,n,label,cls,fn,badge,tile){var b=ib(n,label,cls,fn,badge);b.appendChild(E("span",label,"lb"));par.appendChild(b);return b}
+  if(nick){hr.appendChild(E("span",nick,"who"));IB(hr,"logout",t("out"),"hb",logout)}
+  else{IB(hr,"userplus",t("reg"),"hb on",function(){authView(true)});IB(hr,"login",t("login"),"hb",function(){authView(false)})}
+  IB(hr,"gear",t("settings"),"hb",settingsView);
+  var row=E("div",null,"mrow");barEl.appendChild(row);
+  var more=(typeof dmUnread==="number"?dmUnread:0)+(isStaff?inbox.length+reps.length+(logNew()||0):0);
+  IB(row,"calc",t("calc"),"mb",calcView);
+  IB(row,"trade",t("trade"),"mb",tradeView);
+  IB(row,"chat",t("chat"),"mb",chatView);
+  IB(row,"more",t("more"),"mb",moreView,more);
+}
+function moreView(){show("more",function(c){
+  c.appendChild(E("h3",t("more")));
+  var g=E("div",null,"tg");c.appendChild(g);
+  function T(n,label,fn,badge,on){var b=ib(n,label,"tile"+(on?" on":""),function(){dlg.close();fn()},badge);b.appendChild(E("span",label,"lb"));g.appendChild(b)}
+  T("prism",t("prisma"),function(){prismaToggle();bar()},0,PR);
+  T("mail",t("dm"),dmListView,dmUnread);
+  T("flag",t("report"),function(){reportView()});
+  T("help",t("help"),helpView);
+  if(isStaff){T("inbox",t("inbox"),inboxView,inbox.length);T("alert",t("reports"),reportsView,reps.length);T("clock",t("logt"),logView,logNew());T("users",t("accs"),accountsView)}
+  if(isAdm){T("plus",t("devp"),devView);T("crown",t("admins"),adminsView)}
+})}
+D.ru.more="Ещё";D.en.more="More";
+function setAdm(){
+  isAdm=isMain||isNA;isStaff=isAdm||isMod;canP=isAdm||isVM;
+  if(offAL){offAL();offAL=null}
+  if(isAdm&&db){var r=db.ref("admins"),f=r.on("value",function(s){admMap=s.val()||{};admList=Object.keys(admMap).filter(function(k){return admMap[k]==="vm"||isMain&&(admMap[k]==="mod"||admMap[k]==="dev")});if(dlg.open&&dlg.dataset.k==="admins")adminsView()},function(){});offAL=function(){r.off("value",f)}}
+  mark();watchAdm();watchRep();watchLog();bar();render();
+}
+function resub(){
+  if(offP){offP();offP=null}if(offA){offA();offA=null}mine={};
+  if(!db){isVM=false;isNA=false;isMod=false;roleNA="";setAdm();return}
+  var r=db.ref("proposals/"+uid),f=r.on("value",function(s){mine=s.val()||{};render()},function(){});offP=function(){r.off("value",f)};
+  if(nick){var ra=db.ref("admins/"+nick.toLowerCase()),fa=ra.on("value",function(s){var v=s.val(),n=v==="mod"?"m":v==="dev"?"a":v==="vm"?"v":"";if(n!==roleNA){roleNA=n;isNA=n==="a";isMod=n==="m";isVM=n==="v";setAdm()}},function(){});offA=function(){ra.off("value",fa)}}
+  else if(isNA||isMod||isVM){isVM=false;isVM=false;isNA=false;isMod=false;roleNA="";setAdm()}
+  render();watchDm();mark();checkBan();
+}
+function logout(){
+  nick="";uid="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls("ssd_uid",uid);lsd("ssd_nick");lsd("ssd_reg");
+  isVM=false;isNA=false;isMod=false;roleNA="";resub();setAdm();
+}
+function authView(reg,after){show("auth",function(c){
+  c.appendChild(E("h3",t(reg?"reg":"login")));
+  var n=E("input"),p=E("input"),m=E("div",null,"msg");
+  n.placeholder=t("nickph");n.maxLength=20;n.autocomplete="username";p.placeholder=t("pass");p.type="password";p.autocomplete=reg?"new-password":"current-password";
+  function fin(v,u){nick=v;uid=u;ls("ssd_nick",v);ls("ssd_uid",u);ls("ssd_reg","1");dlg.close();resub();bar();if(after)after()}
+  var go=E("button",t(reg?"reg":"login"),"btn",function(){
+    var v=n.value.trim();
+    if(!/^[A-Za-z0-9А-Яа-яЁё_-]{2,20}$/.test(v)){m.textContent=t("nickbad");return}
+    if(p.value.length<4){m.textContent=t("passbad");return}
+    if(!db){m.textContent=t("offline");return}
+    var key=v.toLowerCase(),ref=db.ref("nicks/"+key);
+    sha(p.value+"|"+key).then(function(h){
+      if(reg){
+        return ref.transaction(function(cur){return cur===null?{u:uid,h:h,n:v}:undefined}).then(function(r){
+          if(!r.committed){m.textContent=t("taken");return}
+          fin(v,uid);
+        });
+      }
+      return ref.once("value").then(function(s){var d=s.val();
+        if(!d||d.h!==h){m.textContent=t("wrongpw");return}
+        fin(d.n||v,d.u);
+      });
+    }).catch(function(e){m.textContent=t("err")+": "+((e&&e.message)||e)});
+  });
+  p.onkeydown=function(e){if(e.key==="Enter")go.click()};
+  [n,p,go,E("button",t(reg?"login":"reg"),"sm",function(){authView(!reg,after)}),m].forEach(function(x){c.appendChild(x)});
+})}
+function adminsView(){if(!isAdm)return;show("admins",function(c){
+  c.appendChild(E("h3",t("admins")));c.appendChild(E("div",t("admnote"),"msg"));
+  if(!admList.length)c.appendChild(E("div",t("noadm"),"msg"));
+  admList.forEach(function(k){var isM=admMap[k]==="mod",r=E("div",null,"rw hd");
+    r.appendChild(E("b",k+" · "+t(admMap[k]==="vm"?"vmrole":isM?"modrole":"devrole")));
+    if(isMain&&admMap[k]!=="vm")r.appendChild(E("button",t(isM?"mkdev":"mkmod"),"sm",function(){db.ref("admins/"+k).set(isM?"dev":"mod")}));
+    r.appendChild(E("button","✕","sm",function(){db.ref("admins/"+k).remove()}));c.appendChild(r)});
+  var n=E("input"),m=E("div",null,"msg"),role=isMain?"dev":"vm",rr=E("div",null,"rw"),b1=E("button",t("devrole"),"sm on"),b2=E("button",t("modrole"),"sm"),b3=E("button",t("vmrole"),"sm"+(isMain?"":" on"));
+  n.placeholder=t("admnick");n.maxLength=20;
+  function pick(v){role=v;b1.className="sm"+(v==="dev"?" on":"");b2.className="sm"+(v==="mod"?" on":"");b3.className="sm"+(v==="vm"?" on":"")}b1.onclick=function(){pick("dev")};b2.onclick=function(){pick("mod")};b3.onclick=function(){pick("vm")};
+  if(isMain){rr.appendChild(b1);rr.appendChild(b2)}rr.appendChild(b3);
+  var go=E("button",t("addadm"),"btn",function(){var v=n.value.trim().toLowerCase();
+    if(!/^[a-z0-9а-яё_-]{2,20}$/.test(v)){m.textContent=t("nickbad");return}if(!db){m.textContent=t("offline");return}
+    if(!isMain&&admMap[v]&&admMap[v]!=="vm"){m.textContent=t("err");return}
+db.ref("admins/"+v).set(role).then(function(){m.textContent=t("saved")},function(){m.textContent=t("err")})});
+  n.onkeydown=function(e){if(e.key==="Enter")go.click()};
+  c.appendChild(n);c.appendChild(rr);c.appendChild(go);c.appendChild(m)})}
+Object.assign(D.ru,{devp:"Разработчик",devrole:"Разработчик",mkdev:"Сделать разработчиком",admins:"Команда",admnote:"Основатель назначает разработчиков и модераторов по нику.",noadm:"Пока никого нет",addadm:"Добавить",adm:"Основатель",apass:"Код основателя",admout:"Выйти из режима основателя",dvunit:"Юнит",dvitem:"Item",dvname:"Название",dvadd:"Добавить на сайт",dvneed:"Выбери картинку и напиши название",dvlist:"Добавленные"});
+Object.assign(D.en,{devp:"Developer",devrole:"Developer",mkdev:"Make developer",admins:"Team",admnote:"The founder appoints developers and moderators by nickname.",noadm:"Nobody yet",addadm:"Add",adm:"Founder",apass:"Founder code",admout:"Leave founder mode",dvunit:"Unit",dvitem:"Item",dvname:"Name",dvadd:"Add to site",dvneed:"Pick an image and type a name",dvlist:"Added"});
+var custom={},BASE=U.length;
+function setCustom(v){custom=v||{};U.length=BASE;Object.keys(custom).sort().forEach(function(k){var x=custom[k];IMG[k]=x.img;U.push([k,String(x.name),x.item?1:0])});render();if(dlg.open&&dlg.dataset.k==="devlist")devView()}
+/* убирает однотонный фон от краёв, обрезает и уменьшает */
+function cutout(file,done){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){
+  var k=Math.min(1,500/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement("canvas");c.width=w;c.height=h;
+  var x=c.getContext("2d");x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+  var D0=x.getImageData(0,0,w,h),d=D0.data,seen=new Uint8Array(w*h),st=[],i;
+  var ref=[0,w-1,(h-1)*w,w*h-1].map(function(p){return[d[p*4],d[p*4+1],d[p*4+2],d[p*4+3]]});
+  function bg(p){var o=p*4;return d[o+3]<20||ref.some(function(r){return r[3]>20&&Math.abs(d[o]-r[0])+Math.abs(d[o+1]-r[1])+Math.abs(d[o+2]-r[2])<60})}
+  function add(p){if(!seen[p]){seen[p]=1;if(bg(p))st.push(p)}}
+  for(i=0;i<w;i++){add(i);add((h-1)*w+i)}for(i=0;i<h;i++){add(i*w);add(i*w+w-1)}
+  while(st.length){var p=st.pop(),px=p%w;d[p*4+3]=0;if(px)add(p-1);if(px<w-1)add(p+1);if(p>=w)add(p-w);if(p<w*(h-1))add(p+w)}
+  x.putImageData(D0,0,0);
+  var a=w,b=h,e=-1,f=-1;for(i=0;i<w*h;i++)if(d[i*4+3]>20){var X=i%w,Y=i/w|0;if(X<a)a=X;if(X>e)e=X;if(Y<b)b=Y;if(Y>f)f=Y}
+  if(e<0){a=0;b=0;e=w-1;f=h-1}
+  var cw=e-a+1,ch=f-b+1,m=Math.min(1,300/Math.max(cw,ch)),o=document.createElement("canvas");o.width=Math.max(1,Math.round(cw*m));o.height=Math.max(1,Math.round(ch*m));
+  o.getContext("2d").drawImage(c,a,b,cw,ch,0,0,o.width,o.height);done(o.toDataURL("image/webp",.9))};im.src=u}
+function devView(){if(!isAdm)return;show("devlist",function(c){
+  c.appendChild(E("h3",t("devp")));
+  var item=false,img="",rr=E("div",null,"rw"),b1=E("button",t("dvunit"),"sm on"),b2=E("button",t("dvitem"),"sm"),f=E("input"),n=E("input"),pv=E("div"),m=E("div",null,"msg");
+  function prev(){pv.innerHTML="";if(!img)return;var id="_pv";IMG[id]=img;var s=stage(id,n.value);if(item)s.classList.add("gp");pv.appendChild(s)}
+  b1.onclick=function(){item=false;b1.className="sm on";b2.className="sm";prev()};b2.onclick=function(){item=true;b2.className="sm on";b1.className="sm";prev()};
+  f.type="file";f.accept="image/*";f.onchange=function(){if(f.files[0])cutout(f.files[0],function(r){img=r;prev()})};
+  n.placeholder=t("dvname");n.maxLength=40;
+  var go=E("button",t("dvadd"),"btn",function(){var v=n.value.trim();
+    if(!v||!img){m.textContent=t("dvneed");return}if(!db){m.textContent=t("offline");return}
+    db.ref("custom/c_"+Date.now().toString(36)).set({name:v,item:item,img:img}).then(function(){devView()},function(e){m.textContent=t("err")+": "+e.message})});
+  rr.appendChild(b1);rr.appendChild(b2);[rr,f,n,pv,go,m].forEach(function(x){c.appendChild(x)});
+  var ks=Object.keys(custom);if(ks.length)c.appendChild(E("label",t("dvlist")));
+  ks.forEach(function(k){var r=E("div",null,"rw hd");r.appendChild(thumb(k,38));r.appendChild(E("b",custom[k].name));
+    r.appendChild(E("button","✕","sm",function(){if(this.dataset.y){db.ref("custom/"+k).remove()}else{this.dataset.y=1;this.textContent="✕?"}}));c.appendChild(r)});
+})}
+D.ru.note="Цены обновляются раз в 4 часа: берётся среднее по всем заявкам, которые одобрили модераторы за это время.";
+D.en.note="Prices update every 4 hours: the average of all offers approved by moderators in that period.";
+function needNick(fn){if(!nick)authView(true,function(){needNick(fn)});else if(myBan())banScreen();else fn()}
+function settingsView(){show("set",function(c){
+  c.appendChild(E("h3",t("settings")));
+  c.appendChild(E("label",t("nick")));
+  if(nick){c.appendChild(E("b",nick));c.appendChild(E("button",t("out"),"sm",function(){logout();dlg.close()}))}
+  else{var rr=E("div",null,"rw");rr.appendChild(E("button",t("reg"),"sm on",function(){authView(true)}));rr.appendChild(E("button",t("login"),"sm",function(){authView(false)}));c.appendChild(rr)}
+  c.appendChild(E("label",t("lang")));
+  var r1=E("div",null,"rw");["ru","en"].forEach(function(v){r1.appendChild(E("button",v.toUpperCase(),"sm"+(L===v?" on":""),function(){L=v;ls("ssd_lang",v);apply();bar();render();settingsView()}))});c.appendChild(r1);
+  
+  c.appendChild(E("label",t("adm")));
+  if(isMain){c.appendChild(E("button",t("admout"),"sm",function(){isMain=false;lsd("ssd_admh");setAdm();dlg.close()}))}
+  else{var a=E("input"),m=E("div",null,"msg");a.type="password";a.placeholder=t("apass");
+    var go=E("button",t("enter"),"btn",function(){
+      sha(a.value).then(function(h){if(h&&h===AH){isMain=true;ls("ssd_admh",h);setAdm();dlg.close()}else m.textContent=t("bad")});
+    });
+    a.onkeydown=function(e){if(e.key==="Enter")go.click()};
+    c.appendChild(a);c.appendChild(go);c.appendChild(m)}
+})}
+function name(id){for(var i=0;i<U.length;i++)if(U[i][0]===id)return U[i][1];return id}
+function inboxView(){show("inbox",function(c){
+  c.appendChild(E("h3",t("inbox")+" · "+inbox.length));c.appendChild(E("div",t("inboxinfo"),"hint"));
+  if(!inbox.length){c.appendChild(E("div","✓ "+t("empty"),"emptyb"));return}
+  inbox.forEach(function(x){
+    var b=E("div",null,"it req"),cur=values[x.id],has=cur&&cur.p>0,hd=E("div",null,"pdh"),tx=E("div"),g=E("div",null,"cmp"),ok,no;
+    hd.appendChild(thumb(x.id,48));tx.appendChild(E("div",name(x.id),"nm"));tx.appendChild(E("div",(x.o.nick||"?")+" · "+dts(x.o.t),"cur"));hd.appendChild(tx);b.appendChild(hd);
+    var pc=has?pct(cur.p,x.o.p):null,dd=cur?Math.round((x.o.d-cur.d)*10)/10:null;
+    cellEl(g,t("price"),fmt(x.o.p),has?t("now")+": "+fmt(cur.p):t("notrated"),pc?chipEl(pc):null);
+    cellEl(g,t("need"),x.o.d+"/10",cur?t("now")+": "+cur.d:"—",dd?E("span",(dd>0?"+":"")+dd,"chg "+(dd>0?"up":"dn")):null);
+    b.appendChild(g);b.appendChild(x.o.r?E("div",x.o.r,"quote"):E("div","⚠ "+t("noreason"),"msg"));
+    var ac=E("div",null,"acts");
+    ok=E("button","✓ "+t("ok"),"bok",function(){ok.disabled=no.disabled=true;approve(x)});
+    no=E("button","✕ "+t("no"),"bno",function(){ok.disabled=no.disabled=true;db.ref("proposals/"+x.u+"/"+x.id).remove()});
+    ac.appendChild(ok);ac.appendChild(no);b.appendChild(ac);c.appendChild(b)})},true)}
+function approve(x){
+  db.ref("approved/"+x.id).push({p:x.o.p,d:x.o.d,t:Date.now()})
+   .then(function(){return db.ref("proposals/"+x.u+"/"+x.id).remove()})
+   .catch(function(){note.textContent=t("err")});
+}
+/* раз в 4 часа: среднее по всем одобренным заявкам за закрытый период */
+var PERIOD=4*3600*1000;
+function settle(){
+  if(!(isStaff&&db))return;
+  var end=Math.floor(Date.now()/PERIOD)*PERIOD;
+  U.forEach(function(u){var id=u[0];
+    db.ref("approved/"+id).once("value").then(function(s){
+      var all=[];s.forEach(function(c){all.push(c.val())});if(!all.length)return;
+      var old,res;
+      return db.ref("values/"+id).transaction(function(v){
+        var last=v&&v.lt||0,a=all.filter(function(o){return o.t>last&&o.t<end});
+        res=null;old=v;if(!a.length)return v;
+        var P=0,d=0,mt=0;a.forEach(function(o){P+=o.p;d+=o.d;mt=Math.max(mt,o.t)});
+        res={p:Math.round(P/a.length),d:Math.round(d/a.length*10)/10,n:a.length,lt:mt};return res;
+      }).then(function(r){
+        if(r.committed&&res)return db.ref("log").push({id:id,a:0,o:old?old.p:null,od:old?old.d:null,p:res.p,d:res.d,n:res.n,k:"auto",by:nick||"system",t:Date.now()});
+      });
+    }).catch(function(){});
+  });
+}
+setInterval(settle,60000);setTimeout(settle,4000);
+function watchAdm(){
+  if(offI){offI();offI=null}inbox=[];
+  if(!(isStaff&&db)){bar();return}
+  var r=db.ref("proposals"),f=r.on("value",function(s){
+    inbox=[];var v=s.val()||{};
+    Object.keys(v).forEach(function(u){Object.keys(v[u]).forEach(function(id){inbox.push({u:u,id:id,o:v[u][id]})})});
+    inbox.sort(function(a,b){return a.o.t-b.o.t});bar();if(dlg.open&&dlg.dataset.k==="inbox")inboxView();
+  },function(){});
+  offI=function(){r.off("value",f)};
+}
+/* ---------- ЧАТ ---------- */
+function drawChat(){
+  if(!chatList)return;
+  var stick=chatList.scrollTop+chatList.clientHeight>=chatList.scrollHeight-40;
+  chatList.innerHTML="";
+  if(!chatMsgs.length)chatList.appendChild(E("div",t("chatempty"),"msg"));
+  chatMsgs.forEach(function(m){
+    var b=E("div",null,"cm"+(m.u===uid?" me":""));
+    var h=E("div",null,"ch"),nm=E("b",m.n||"?"),ro=roleOf(m.n);h.appendChild(nm);if(ro)h.appendChild(roleTag(ro));
+    if(isStaff&&canBan(m.n)){nm.style.cursor="pointer";nm.onclick=function(){banForm(m.n)}}
+    var d=new Date(m.t||0);h.appendChild(E("span"," "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)));
+    b.appendChild(h);b.appendChild(E("div",m.m,"ct"));chatList.appendChild(b);
+  });
+  if(stick)chatList.scrollTop=chatList.scrollHeight;
+}
+var lastSend=0;
+function chatView(){needNick(function(){show("chat",function(c){
+  c.appendChild(E("h3",t("chat")+" · "+nick));
+  var l=E("div",null,"chatlist");c.appendChild(l);
+  var row=E("div",null,"rw"),i=E("input"),m=E("div",null,"msg");
+  i.placeholder=t("msgph");i.maxLength=300;i.style.flex="1";i.style.minWidth="0";
+  var go=E("button",t("send"),"sm on",function(){
+    var v=i.value.trim();if(!v)return;if(myBan()){banScreen();return}
+    if(!db){m.textContent=t("offline");return}
+    if(Date.now()-lastSend<800)return;lastSend=Date.now();
+    db.ref("chat").push({n:nick,u:uid,m:v.slice(0,300),t:Date.now()}).then(function(){i.value="";m.textContent=""},function(e){m.textContent=t("err")+": "+((e&&e.message)||e)});
+  });
+  i.onkeydown=function(e){if(e.key==="Enter")go.click()};
+  row.appendChild(i);row.appendChild(go);c.appendChild(row);c.appendChild(m);
+  chatList=l;drawChat();l.scrollTop=l.scrollHeight;
+},true)})}
+/* ---------- ВЫБОР ПО ИКОНКЕ / КАЛЬКУЛЯТОР ---------- */
+var dmUnread=0,reps=[],trades=[],tradeList=null,offDM=null,dmCur=null,dmIdx={},offD=null,dmMsgs=[],dmList=null,offR=null,tdr={give:[],want:[]};
+function tkey(n){return String(n).toLowerCase()}
+function stage(id,nm){var s=E("div",null,"stage"+(isItem(id)?" gp":"")),sv="http://www.w3.org/2000/svg",sh=['<polygon points="10,2 18,17 2,17"/>','<rect x="3" y="3" width="14" height="14"/>','<polygon points="10,1 19,10 10,19 1,10"/>','<circle cx="10" cy="10" r="7"/>'];
+  for(var i=0;i<8;i++){var e=document.createElementNS(sv,"svg"),z=10+Math.random()*16;e.setAttribute("viewBox","0 0 20 20");e.setAttribute("class","fs");e.innerHTML=sh[i%4];
+    e.style.cssText="left:"+(Math.random()*88)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(9+Math.random()*9)+"s;animation-delay:-"+(Math.random()*14)+"s;--dx:"+((Math.random()-.5)*50)+"px";s.appendChild(e)}
+  if(IMG[id]){var im=E("img");im.src=IMG[id];im.alt=nm;s.appendChild(im)}else s.appendChild(E("div","!","ph ni"));
+  return s}
+function thumb(id,z,x){var d=E("div",null,"th"+(isItem(id)?" gp":"")+(x?" "+x:""));d.style.width=d.style.height=z+"px";if(IMG[id]){var i=E("img");i.src=IMG[id];i.alt=name(id);d.appendChild(i)}else{d.textContent="!";d.classList.add("ni");d.style.fontSize=Math.round(z*.62)+"px"}return d}
+function itemsEd(arr,onCh,wp,pm){
+  var box=E("div",null,"ied"),list=E("div",null,"crows"),pick=E("div",null,"pk");pick.style.display="none";
+  function ch(){if(onCh)onCh()}
+  function draw(){list.innerHTML="";arr.forEach(function(r,ix){
+    var w=E("div",null,"crow"),tp=E("div",null,"rw l2"),gem=r.id==="_own",st=gem?100:1;if(gem)r.p=1;
+    tp.appendChild(thumb(r.id,38,wp||pm?(r.pr?"pz":"nz"):""));tp.appendChild(E("b",r.id==="_own"?t("own"):name(r.id),"nm"));
+    if((wp||pm)&&r.id!=="_own"&&!isItem(r.id))tp.appendChild(ib("prism",t("prisma"),r.pr?"on":"",function(){r.pr=!r.pr;if(wp)r.p=priceOf(r.id,r.pr);draw();ch()}));
+    tp.appendChild(E("button","✕","sm",function(){arr.splice(ix,1);draw();ch()}));w.appendChild(tp);
+    var l2=E("div",null,"rw l2"),q=E("input");q.type="number";q.min="1";q.inputMode="decimal";q.value=r.q;q.placeholder=gem?t("own"):t("qty");q.oninput=function(){r.q=q.value;ch()};
+    l2.appendChild(E("button","−"+(gem?st:""),"sm",function(){r.q=Math.max(1,(parseFloat(r.q)||1)-st);q.value=r.q;ch()}));l2.appendChild(q);
+    l2.appendChild(E("button","+"+(gem?st:""),"sm",function(){r.q=(parseFloat(r.q)||0)+st;q.value=r.q;ch()}));
+    if(wp&&!gem){var p=E("input");p.type="number";p.min="0";p.inputMode="decimal";p.value=r.p;p.placeholder=t("price");p.oninput=function(){r.p=p.value;ch()};l2.appendChild(p)}
+    w.appendChild(l2);list.appendChild(w)})}
+  U.concat(wp?[["_own",t("own")]]:[]).forEach(function(u){
+    var b=E("button",null,"pi",function(){var f=null;arr.forEach(function(r){if(r.id===u[0])f=r});
+      if(f)f.q=(parseFloat(f.q)||0)+1;else arr.push({id:u[0],q:1,p:wp?(u[0]==="_own"?1:priceOf(u[0],defPr(u[0]))):0,pr:!!((wp||pm)&&defPr(u[0]))});draw();ch()});
+    b.appendChild(thumb(u[0],54));b.appendChild(E("span",u[1]));pick.appendChild(b)});
+  box.appendChild(list);box.appendChild(E("button","+ "+t("add"),"sm",function(){pick.style.display=pick.style.display==="none"?"grid":"none"}));box.appendChild(pick);draw();return box}
+var calc={give:[],get:[]};
+try{var sc=JSON.parse(ls("ssd_calc")||"null");if(sc&&sc.give&&sc.get){["give","get"].forEach(function(k){calc[k]=sc[k].filter(function(r){return r.id==="_own"||r.id.indexOf("c_")===0||U.some(function(u){return u[0]===r.id})})})}}catch(e){}
+function saveCalc(){ls("ssd_calc",JSON.stringify(calc))}
+var calcAdm=false;try{calcAdm=ls("ssd_calcadm")==="1"}catch(e){}
+function defPr(id){return PR&&id!=="_own"&&!isItem(id)}
+function priceOf(id,pr){var v=values[(calcAdm?"a_":"")+id];return v&&v.p>0?Math.round(v.p*(pr&&!isItem(id)?PRM:1)):0}
+function sumSide(a){var s=0;a.forEach(function(r){s+=(r.id==="_own"?1:(parseFloat(r.p)||0))*(parseFloat(r.q)||0)});return s}
+function calcView(){show("calc",function(c){
+  c.appendChild(E("h3",t("calc")));
+  var mr=E("div",null,"rw");[[false,"calcmp"],[true,"calcma"]].forEach(function(m){mr.appendChild(E("button",t(m[1]),"sm"+(calcAdm===m[0]?" on":""),function(){calcAdm=m[0];ls("ssd_calcadm",m[0]?"1":"");["give","get"].forEach(function(k){calc[k].forEach(function(r){if(r.id!=="_own")r.p=priceOf(r.id,r.pr)})});saveCalc();calcView()}))});c.appendChild(mr);
+  var res=E("div",null,"res"),tg={};
+  function upd(){var g=sumSide(calc.give),r=sumSide(calc.get),d=r-g;
+    tg.give.textContent=t("total")+": "+fmt(g);tg.get.textContent=t("total")+": "+fmt(r);res.innerHTML="";
+    res.appendChild(E("div",t("diff")+": "+(d>0?"+":"")+fmt(d),"rd"));
+    res.appendChild(E("div",d===0?t("fair"):(d>0?t("plus"):t("minus"))+" "+fmt(Math.abs(d)),"rv"+(d>0?" up":d<0?" dn":"")));saveCalc()}
+  ["give","get"].forEach(function(k){var bx=E("div",null,"it"),hd=E("div",null,"rw hd");hd.appendChild(E("b",t(k)));tg[k]=E("span",null,"msg");hd.appendChild(tg[k]);bx.appendChild(hd);bx.appendChild(itemsEd(calc[k],upd,true));c.appendChild(bx)});
+  c.appendChild(res);c.appendChild(E("button",t("clear"),"sm",function(){calc={give:[],get:[]};saveCalc();calcView()}));upd()},true)}
+/* ---------- ТРЕЙДЫ ---------- */
+function sideView(a){var w=E("div",null,"rw ts");(a||[]).forEach(function(r){var c=E("div",null,"tc");c.appendChild(thumb(r.id,44,r.pr?"pz":"nz"));c.appendChild(E("i","×"+r.q,"tq"));c.title=name(r.id);w.appendChild(c)});return w}
+function drawTrades(){var b=tradeList;if(!b)return;b.innerHTML="";
+  if(!trades.length)b.appendChild(E("div",t("tempty"),"msg"));
+  trades.forEach(function(x){var mine=x.u===uid,cd=E("div",null,"it"),rw=E("div",null,"rw trr");
+    cd.appendChild(E("b",x.n+(mine?" ("+t("you")+")":"")));
+    rw.appendChild(E("span",t("give")+":","msg"));rw.appendChild(sideView(x.g));rw.appendChild(E("span",t("wantl")+":","msg"));rw.appendChild(sideView(x.w));cd.appendChild(rw);
+    var ac=E("div",null,"rw");
+    if(mine)ac.appendChild(E("button","✕ "+t("del"),"sm",function(){db.ref("trades/"+x.k).remove()}));
+    else{ac.appendChild(ib("mail",t("dm"),"",function(){dmOpen(x.n)}));ac.appendChild(ib("flag",t("report"),"",function(){reportView(x.n)}))}
+    cd.appendChild(ac);b.appendChild(cd)})}
+function tradeView(){needNick(function(){show("trades",function(c){
+  c.appendChild(E("h3",t("trade")));
+  var md=E("div",null,"rw"),body=E("div",null,"dc"),m=E("div",null,"msg"),b1=E("button",t("newtrade"),"sm on"),b2=E("button",t("others"),"sm");
+  md.appendChild(b1);md.appendChild(b2);c.appendChild(md);c.appendChild(body);body.style.padding="0";
+  function create(){b1.className="sm on";b2.className="sm";tradeList=null;body.innerHTML="";
+    [["give","give"],["want","wantl"]].forEach(function(k){var bx=E("div",null,"it");bx.appendChild(E("b",t(k[1])));bx.appendChild(itemsEd(tdr[k[0]],null,false,true));body.appendChild(bx)});
+    body.appendChild(E("button",t("publish"),"btn",function(){
+      if(!tdr.give.length||!tdr.want.length){m.textContent=t("tfill");return}
+      if(!db){m.textContent=t("offline");return}
+      if(trades.filter(function(x){return x.u===uid}).length>=5){m.textContent=t("tmax");return}
+      function cl(a){return a.map(function(r){return{id:r.id,q:Math.max(1,parseFloat(r.q)||1),pr:!!r.pr}})}
+      db.ref("trades").push({n:nick,u:uid,g:cl(tdr.give),w:cl(tdr.want),t:Date.now()}).then(function(){tdr={give:[],want:[]};m.textContent=t("tdone");lst()},function(){m.textContent=t("err")})}));
+    body.appendChild(m)}
+  function lst(){b1.className="sm";b2.className="sm on";body.innerHTML="";tradeList=body;drawTrades()}
+  b1.onclick=create;b2.onclick=lst;create()},true)})}
+/* ---------- ЛИЧНЫЕ СООБЩЕНИЯ ---------- */
+function dmDetach(){if(offDM){offDM();offDM=null}dmCur=null;dmList=null}
+function pairKey(a,b){return[tkey(a),tkey(b)].sort().join("~")}
+function calcUnread(){var me=tkey(nick),n=0;Object.keys(dmIdx).forEach(function(k){var x=dmIdx[k];if(x.s!==me&&x.t>(+ls("ssd_dmr_"+pairKey(nick,x.n))||0))n++});dmUnread=n}
+function watchDm(){if(offD){offD();offD=null}dmIdx={};dmUnread=0;if(!db||!nick){bar();return}
+  var r=db.ref("dmidx/"+tkey(nick)),f=r.on("value",function(s){dmIdx=s.val()||{};calcUnread();bar();if(dlg.open&&dlg.dataset.k==="dml")dmListView()},function(){});offD=function(){r.off("value",f)}}
+function drawDm(){var l=dmList;if(!l)return;var st=l.scrollTop+l.clientHeight>=l.scrollHeight-40;l.innerHTML="";
+  dmMsgs.forEach(function(m){var b=E("div",null,"cm"+(m.u===uid?" me":"")),h=E("div",null,"ch"),d=new Date(m.t||0);h.appendChild(E("b",m.n||"?"));h.appendChild(E("span"," "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)));b.appendChild(h);b.appendChild(E("div",m.m,"ct"));l.appendChild(b)});
+  if(st)l.scrollTop=l.scrollHeight}
+function dmOpen(other){needNick(function(){if(tkey(other)===tkey(nick))return;
+  show("dm",function(c){var pk=pairKey(nick,other),me=tkey(nick),ot=tkey(other);dmCur=pk;
+    c.appendChild(E("h3",nick+" ⇄ "+other));var l=E("div",null,"chatlist");c.appendChild(l);dmList=l;
+    var row=E("div",null,"rw"),i=E("input"),m=E("div",null,"msg");i.placeholder=t("msgph");i.maxLength=300;i.style.flex="1";i.style.minWidth="0";
+    var go=E("button",t("send"),"sm on",function(){var v=i.value.trim();if(!v)return;if(myBan()){banScreen();return}if(!db){m.textContent=t("offline");return}
+      if(Date.now()-lastSend<800)return;lastSend=Date.now();var now=Date.now(),up={},k=db.ref("dms/"+pk).push().key;
+      up["dms/"+pk+"/"+k]={n:nick,u:uid,m:v.slice(0,300),t:now};up["dmidx/"+me+"/"+ot]={n:other,t:now,s:me};up["dmidx/"+ot+"/"+me]={n:nick,t:now,s:me};
+      db.ref().update(up).then(function(){i.value="";m.textContent=""},function(){m.textContent=t("err")})});
+    i.onkeydown=function(e){if(e.key==="Enter")go.click()};row.appendChild(i);row.appendChild(go);c.appendChild(row);c.appendChild(m);
+    if(!db){m.textContent=t("offline");return}
+    var r=db.ref("dms/"+pk).limitToLast(100),f=r.on("value",function(s){dmMsgs=[];s.forEach(function(x){dmMsgs.push(x.val())});drawDm();l.scrollTop=l.scrollHeight;ls("ssd_dmr_"+pk,String(Date.now()));calcUnread();bar()},function(){m.textContent=t("err")});
+    offDM=function(){r.off("value",f)}},true)})}
+function dmListView(){needNick(function(){show("dml",function(c){c.appendChild(E("h3",t("dm")));
+  var a=Object.keys(dmIdx).map(function(k){return dmIdx[k]}).sort(function(x,y){return y.t-x.t});
+  if(!a.length)c.appendChild(E("div",t("dmempty"),"msg"));
+  a.forEach(function(x){var un=x.s!==tkey(nick)&&x.t>(+ls("ssd_dmr_"+pairKey(nick,x.n))||0);c.appendChild(E("button",(un?"● ":"")+x.n,"sm"+(un?" on":""),function(){dmOpen(x.n)}))})})})}
+/* ---------- ЖАЛОБЫ ---------- */
+function reportView(against){needNick(function(){show("rep",function(c){c.appendChild(E("h3",t("report")));
+  var a=E("input"),tx=E("textarea"),ms=E("div",null,"msg");a.placeholder=t("rwho");a.maxLength=40;a.value=against||"";tx.placeholder=t("rwhat");tx.maxLength=500;tx.rows=4;
+  c.appendChild(a);c.appendChild(tx);
+  c.appendChild(E("button",t("send"),"btn",function(){var v=tx.value.trim();if(v.length<5){ms.textContent=t("rshort");return}if(!db){ms.textContent=t("offline");return}
+    db.ref("reports").push({f:nick,u:uid,a:a.value.trim().slice(0,40),m:v.slice(0,500),t:Date.now()}).then(function(){ms.textContent=t("rsent");tx.value=""},function(){ms.textContent=t("err")})}));c.appendChild(ms)})})}
+function reportsView(){show("reports",function(c){c.appendChild(E("h3",t("reports")));
+  if(!reps.length)c.appendChild(E("div",t("rempty"),"msg"));
+  reps.forEach(function(x){var b=E("div",null,"it");b.appendChild(E("b",x.f+" → "+(x.a||"—")));b.appendChild(E("div",x.m,"ct"));b.appendChild(E("div",new Date(x.t||0).toLocaleString(),"msg"));
+    var r=E("div",null,"rw");r.appendChild(ib("mail",t("reply"),"",function(){dmOpen(x.f)}));if(isAdm)r.appendChild(E("button","✓ "+t("rdone"),"sm on",function(){db.ref("reports/"+x.k).remove()}));b.appendChild(r);c.appendChild(b)})})}
+function watchRep(){if(offR){offR();offR=null}reps=[];if(!(isStaff&&db)){bar();return}
+  var r=db.ref("reports").limitToLast(200),f=r.on("value",function(s){reps=[];s.forEach(function(c){var o=c.val();o.k=c.key;reps.push(o)});reps.reverse();bar();if(dlg.open&&dlg.dataset.k==="reports")reportsView()},function(){});offR=function(){r.off("value",f)}}
+/* ---------- КАРТОЧКИ ---------- */
+function render(){
+  var f=qEl.value.trim().toLowerCase(),sec=0,adm=tab==="adm";
+  grid.innerHTML="";
+  sorted().forEach(function(u){
+    if(f&&u[1].toLowerCase().indexOf(f)<0)return;
+    var k=u[2]?2:1;if(sec!==k){sec=k;grid.appendChild(E("div",t(k===2?"gp":"units"),"sec"))}
+    var sid=adm?"a_"+u[0]:u[0],s=values[sid],my=adm?null:mine[u[0]],c=document.createElement("div");
+    c.className="card"+(open===u[0]?" open":"");if(!window.__an){c.classList.add("an");c.style.setProperty("--i",grid.children.length)}
+    c.innerHTML='<h2></h2><img alt=""><div class="tag"></div><div class="row"><span></span><b></b></div><div class="row"><span></span><b></b></div><div class="row"><span></span><b></b></div><button class="btn"></button>';
+    c.querySelector("h2").textContent=u[1];
+    c.querySelector(".tag").textContent=t(s?(adm?"aval":"rated"):"none")+(s&&s.lt?" · "+dts(s.lt):"");
+    var rows=c.querySelectorAll(".row");
+    [["price",s?fmt(s.p*PM(u[0])):"?"],["need",s?s.d.toFixed(1)+"/10":"?"],adm?["pprice",values[u[0]]?fmt(values[u[0]].p*PM(u[0])):"?"]:["offers",s?(s.n||0):0]].forEach(function(x,i){rows[i].children[0].textContent=t(x[0]);rows[i].children[1].textContent=x[1]});
+    var np=(!adm&&isStaff)?inbox.filter(function(x){return x.id===u[0]}).length:0;
+    var bt=c.querySelector(".btn");bt.textContent=canP?t("set"):(my?t("edit"):t("prop"));if(adm&&!canP)bt.style.display="none";
+    if(np>0)c.insertBefore(E("button",t("reqs")+": "+np,"pill",function(){inboxView()}),bt);
+    if(my&&!adm)c.insertBefore(E("div","⏳ "+t("pend"),"mypend"),bt);
+    c.querySelector("img").replaceWith(stage(u[0],u[1]));
+    bt.onclick=function(){if(canP)propView(u,sid,adm);else needNick(function(){propView(u,sid,adm)})};
+    grid.appendChild(c);
+  });
+  if(!grid.querySelector(".card"))grid.appendChild(E("div",t("nores"),"msg"));
+  if(grid.querySelector(".card"))window.__an=1;
+}
+qEl.oninput=function(){window.__an=1;render()};
+if(TH)document.documentElement.setAttribute("data-theme",TH);if(PR)document.documentElement.classList.add("prisma");
+apply();bar();render();
+if(db){
+  db.ref("custom").on("value",function(s){setCustom(s.val())},function(){});
+  db.ref("trades").limitToLast(100).on("value",function(s){trades=[];s.forEach(function(c){var o=c.val();o.k=c.key;trades.push(o)});trades.reverse();drawTrades()},function(){});
+  db.ref("values").on("value",function(s){values=s.val()||{};render()},function(){note.textContent=t("err")});
+  db.ref("chat").limitToLast(100).on("value",function(s){var a=[];s.forEach(function(c){a.push(c.val())});chatMsgs=a;drawChat()},function(){});
+}
+/* ---------- РОЛИ, АККАУНТЫ, БАНЫ ---------- */
+var bans={},roles={},banSeen=false;
+IC.users='<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><circle cx="12" cy="10" r="2.5"/><path d="M8 16.5c.8-2 2.3-3 4-3s3.2 1 4 3"/>';
+SL.ru.users="Аккаунты";SL.en.users="Accounts";
+Object.assign(D.ru,{accs:"Аккаунты",find:"Поиск по нику",bando:"Забанить",unban:"Разбанить",why:"Причина бана",needwhy:"Напиши причину (от 3 символов)",needtime:"Укажи время",min:"минут",hour:"часов",day:"дней",ever:"навсегда",banned:"Вы забанены",until:"До",by:"Кто забанил",reason:"Причина",none_acc:"Никого не найдено",load:"Загрузка…"});
+Object.assign(D.en,{accs:"Accounts",find:"Search by nickname",bando:"Ban",unban:"Unban",why:"Ban reason",needwhy:"Enter a reason (3+ characters)",needtime:"Enter a duration",min:"minutes",hour:"hours",day:"days",ever:"forever",banned:"You are banned",until:"Until",by:"Banned by",reason:"Reason",none_acc:"Nobody found",load:"Loading…"});
+D.ru.vmrole=D.en.vmrole="Value maker";D.ru.admnote="Основатель назначает все роли, разработчик только Value maker.";D.en.admnote="The founder assigns all roles, a developer only Value maker.";
+function banOf(n){var b=bans[tkey(n)];return b&&(!b.until||b.until>Date.now())?b:null}
+function myBan(){return nick&&!isMain?banOf(nick):null}
+function roleOf(n){var r=roles[tkey(n)];return r==="main"||r==="dev"||r==="mod"||r==="vm"?r:""}
+function canBan(n){if(!n||tkey(n)===tkey(nick)||roleOf(n)==="main")return false;return isMain||!roleOf(n)}
+function roleTag(r){return E("span",t(r==="main"?"adm":r==="dev"?"devrole":r==="vm"?"vmrole":"modrole"),"rtag r-"+r)}
+function untilText(b){return b.until?new Date(b.until).toLocaleString():t("ever")}
+function banScreen(){show("ban",function(c){var b=myBan();if(!b)return;c.appendChild(E("h3","⛔ "+t("banned")));
+  c.appendChild(E("div",t("reason")+": "+b.r,"ct"));c.appendChild(E("div",t("until")+": "+untilText(b),"msg"));c.appendChild(E("div",t("by")+": "+b.by,"msg"))})}
+function banForm(n){if(!isStaff||!canBan(n))return;show("banform",function(c){c.appendChild(E("h3",t("bando")+": "+n));
+  var row=E("div",null,"rw l2"),num=E("input"),un=E("select"),why=E("input"),m=E("div",null,"msg");
+  num.type="number";num.min=1;num.value=1;
+  [["min",6e4],["hour",36e5],["day",864e5],["ever",0]].forEach(function(x){var o=E("option",t(x[0]));o.value=x[1];un.appendChild(o)});un.value=36e5;
+  un.onchange=function(){num.disabled=un.value==="0"};
+  why.placeholder=t("why");why.maxLength=200;row.appendChild(num);row.appendChild(un);
+  c.appendChild(row);c.appendChild(why);
+  c.appendChild(E("button",t("bando"),"btn",function(){var r=why.value.trim(),ms=+un.value,q=+num.value;
+    if(ms&&!(q>0&&q<=100000)){m.textContent=t("needtime");return}if(r.length<3){m.textContent=t("needwhy");return}
+    if(!db){m.textContent=t("offline");return}if(!isStaff||!canBan(n))return;
+    db.ref("bans/"+tkey(n)).set({r:r,until:ms?Date.now()+q*ms:0,by:nick||t("adm"),t:Date.now()}).then(accountsView,function(){m.textContent=t("err")})}));
+  c.appendChild(m)})}
+function accountsView(){if(!isStaff||!db)return;show("accs",function(c){c.appendChild(E("h3",t("accs")));
+  var q=E("input"),cnt=E("div",null,"msg"),l=E("div",null,"crows"),all=null;q.placeholder=t("find");
+  c.appendChild(q);c.appendChild(cnt);c.appendChild(l);
+  function draw(){if(!all)return;l.innerHTML="";var f=q.value.trim().toLowerCase(),a=all.filter(function(n){return tkey(n).indexOf(f)>=0});
+    cnt.textContent=a.length+" / "+all.length;if(!a.length)l.appendChild(E("div",t("none_acc"),"msg"));
+    a.forEach(function(n){var it=E("div",null,"it"),r=E("div",null,"rw hd"),b=banOf(n),ro=roleOf(n),w=E("span");w.appendChild(E("b",n));if(ro)w.appendChild(roleTag(ro));r.appendChild(w);
+      if(canBan(n))r.appendChild(E("button",t(b?"unban":"bando"),"sm"+(b?"":" on"),function(){if(b)db.ref("bans/"+tkey(n)).remove().then(accountsView,function(){cnt.textContent=t("err")});else banForm(n)}));
+      it.appendChild(r);if(b)it.appendChild(E("div","⛔ "+b.r+" · "+untilText(b)+" · "+b.by,"msg"));l.appendChild(it)})}
+  q.oninput=draw;cnt.textContent=t("load");
+  db.ref("nicks").once("value").then(function(s){all=[];s.forEach(function(x){all.push((x.val()||{}).n||x.key)});all.sort();draw()},function(){cnt.textContent=t("err")})},true)}
+function mark(){if(!db)return;var k=ls("ssd_mark");
+  if(isMain&&nick){ls("ssd_mark",tkey(nick));db.ref("admins/"+tkey(nick)).set("main").catch(function(){})}
+  else if(!isMain&&k){lsd("ssd_mark");db.ref("admins/"+k).remove().catch(function(){})}}
+function checkBan(){if(myBan()){if(!banSeen||(dlg.open&&dlg.dataset.k!=="ban"&&dlg.dataset.k!=="auth"))banScreen();banSeen=true}else{banSeen=false;if(dlg.open&&dlg.dataset.k==="ban")dlg.close()}}
+if(db){db.ref("admins").on("value",function(s){roles=s.val()||{};drawChat()},function(){});
+  db.ref("bans").on("value",function(s){bans=s.val()||{};checkBan();drawChat()},function(){});
+  setInterval(checkBan,15000)}
+resub();setAdm();
+var RL={ru:{h:"Правила",sub:"Нарушение любого из них — бан",ban:"БАН",ok:"Понятно, согласен",r:[["Никнеймы","Нецензурная брань и упоминание трагедий в никнейме запрещены."],["Чат","Оскорбления в чате запрещены."],["Скам","Обман при обмене запрещён."]]},
+en:{h:"Rules",sub:"Breaking any of them means a ban",ban:"BAN",ok:"Got it, I agree",r:[["Nicknames","No profanity or references to tragedies in nicknames."],["Chat","No insults in chat."],["Scam","No cheating in trades."]]}};
+function rulesView(){show("rules",function(c){var x=RL[L]||RL.ru;
+  var h=E("h3","🛡️ "+x.h);h.style.textAlign="center";c.appendChild(h);
+  var sb=E("div",x.sub,"msg");sb.style.textAlign="center";c.appendChild(sb);
+  x.r.forEach(function(r,i){var b=E("div"),top=E("div"),tag=E("span",x.ban);
+    b.style.cssText="border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:12px 14px;background:var(--card)";
+    top.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px";
+    tag.style.cssText="background:var(--acc);color:var(--acc-fg);border-radius:8px;padding:2px 10px;font-weight:800;font-size:12px";
+    top.appendChild(E("b",(i+1)+". "+r[0]));top.appendChild(tag);b.appendChild(top);b.appendChild(E("div",r[1]));c.appendChild(b)});
+  c.appendChild(E("button",x.ok,"btn",function(){dlg.close()}));
+})}
+/* правила: сразу после первого окна, один раз */
+function firstRules(){if(ls("ssd_rules")||dlg.open)return;rulesView();ls("ssd_rules","1")}
+if(!ls("ssd_help")){ls("ssd_help","1");setTimeout(function(){helpView();dlg.addEventListener("close",firstRules,{once:true})},500)}
+else setTimeout(firstRules,500);
+</script>
+
+<script>
+(function(){var g=document.getElementById("grid"),R=document.documentElement;
+g.addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;var c=e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,S=c.style;S.setProperty("--ry",((x-.5)*12).toFixed(1)+"deg");S.setProperty("--rx",((.5-y)*12).toFixed(1)+"deg");S.setProperty("--mx",x*100+"%");S.setProperty("--my",y*100+"%")});
+g.addEventListener("pointerout",function(e){var c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget)){["--rx","--ry"].forEach(function(k){c.style.removeProperty(k)})}});
+var q=0;function par(){q=0;R.style.setProperty("--sy",Math.min(scrollY*.04,50).toFixed(1))}
+addEventListener("scroll",function(){if(!q)q=requestAnimationFrame(par)},{passive:true});
+addEventListener("pointermove",function(e){R.style.setProperty("--px",((e.clientX/innerWidth-.5)*2).toFixed(2))},{passive:true});
+})();
+</script>
+</body>
+</html>
